@@ -24,7 +24,7 @@
             android:layout_marginLeft="15dp"
             android:layout_weight="1"
             android:gravity="center_vertical"
-            android:text="72张牌玩法"
+            android:text="0张牌玩法"
             android:textSize="@dimen/text_size"
             android:textColor="#cf5300"
             ></TextView>

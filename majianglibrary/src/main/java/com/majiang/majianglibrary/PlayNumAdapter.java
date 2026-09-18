@@ -1,5 +1,6 @@
 package com.majiang.majianglibrary;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.Intent;
 import android.view.LayoutInflater;
@@ -38,7 +39,7 @@ public class PlayNumAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
     }
 
     @Override
-    public void onBindViewHolder(RecyclerView.ViewHolder holder, int position) {
+    public void onBindViewHolder(RecyclerView.ViewHolder holder, @SuppressLint("RecyclerView") int position) {
         final PlayWay playWay = playWays.get(position);
         ((MyViewHolder) holder).tv_play_way.setText(playWay.getDesContent());
         ((MyViewHolder) holder).mswitch.setChecked(playWay.isOpen());
