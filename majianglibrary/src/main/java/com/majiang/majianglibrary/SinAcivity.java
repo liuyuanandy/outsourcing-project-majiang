@@ -87,7 +87,9 @@ public class SinAcivity extends AppCompatActivity {
        TextView tv_text1 = findViewById(R.id.tv_text1);
         SpannableString sp = new SpannableString(getResources().getString(R.string.yontuchengnuo));
         ForegroundColorSpan span = new ForegroundColorSpan(getResources().getColor(R.color.colorB33026));
-        sp.setSpan(span,35,70, Spanned.SPAN_EXCLUSIVE_INCLUSIVE);
+        sp.setSpan(span,34,69, Spanned.SPAN_EXCLUSIVE_INCLUSIVE);
+        ForegroundColorSpan span2 = new ForegroundColorSpan(getResources().getColor(R.color.colorB33026));
+        sp.setSpan(span2,125,153, Spanned.SPAN_EXCLUSIVE_INCLUSIVE);
         tv_text1.setText(sp);
     }
     @Override

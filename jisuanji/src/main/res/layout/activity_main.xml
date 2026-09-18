@@ -308,7 +308,7 @@
                             android:scaleType="fitXY"
                             android:layout_marginLeft="50px"
                             android:layout_marginTop="20px"
-                            android:src = "@mipmap/icon_home_kai"
+                            android:src = "@drawable/selector_plays"
                             ></ImageView>
                         <ImageView
                             android:id = "@+id/iv_dase"
@@ -317,7 +317,7 @@
                             android:scaleType="fitXY"
                             android:layout_marginLeft="175px"
                             android:layout_marginTop="20px"
-                            android:src = "@mipmap/icon_home_xin"
+                            android:src = "@drawable/selector_dase"
                             ></ImageView>
                         <ImageView
                             android:id = "@+id/iv_location_setting"
@@ -326,7 +326,7 @@
                             android:scaleType="fitXY"
                             android:layout_marginLeft="300px"
                             android:layout_marginTop="20px"
-                            android:src = "@mipmap/icon_home_yu"
+                            android:src = "@drawable/selector_location_setting"
                             ></ImageView>
                         <ImageView
                             android:id = "@+id/iv_run_program"
@@ -335,7 +335,7 @@
                             android:scaleType="fitXY"
                             android:layout_marginLeft="425px"
                             android:layout_marginTop="20px"
-                            android:src = "@mipmap/icon_home_le_un"
+                            android:src = "@drawable/selector_run_program"
                             ></ImageView>
                         <ImageView
                             android:id = "@+id/iv_sin"
@@ -473,23 +473,10 @@
                             android:layout_marginLeft="400px"
                             android:layout_marginTop="190px"
                             android:gravity="center"
-                            android:text="免费揭秘咨询"
+                            android:text="戒赌揭秘咨询"
                             android:textColor="@color/colorB33026"
                             android:textStyle="bold"
                             android:textSize="36px"
-                            ></TextView>
-                        <TextView
-                            android:id = "@+id/tv_hint"
-                            android:layout_width="600px"
-                            android:layout_height="80px"
-                            android:layout_marginLeft="60px"
-                            android:gravity="center"
-                            android:text="未承诺签名，不能启动程序"
-                            android:textColor="#ffffff"
-                            android:textStyle="bold"
-                            android:textSize="36px"
-                            android:background="#60000000"
-                            android:visibility="invisible"
                             ></TextView>
                     </FrameLayout>
                     <FrameLayout

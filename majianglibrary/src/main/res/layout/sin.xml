@@ -16,20 +16,20 @@
         ></ImageView>
     <ImageView
         android:id = "@+id/iv_return"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
         android:layout_marginLeft="25dp"
         android:layout_marginTop="5dp"
         android:scaleType="fitXY"
         android:src = "@mipmap/icon_return"
-        android:visibility="gone"
         ></ImageView>
     <TextView
         android:id = "@+id/tv_title"
         android:layout_width="match_parent"
-        android:layout_height="35dp"
+        android:layout_height="40dp"
+        android:layout_marginLeft="55dp"
         android:gravity="center"
-        android:text="用途承诺书"
+        android:text="防作弊手机的功能及用途声明"
         android:textSize="20sp"
         android:textStyle="bold"
         android:textColor="#ffffff"
@@ -37,7 +37,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginTop="35dp"
+        android:layout_marginTop="40dp"
         android:orientation="vertical"
         android:background="#e6c150"
 
@@ -90,10 +90,10 @@
                     android:layout_height="wrap_content"
                     android:padding="10dp"
                     android:layout_centerHorizontal="true"
-                    android:textColor="@color/colorB33026"
+                    android:textColor="@color/background"
                     android:textSize="18sp"
                     android:gravity="center"
-                    android:text="使用人请阅读后签名"
+                    android:text="使用人承诺不赌博签名后并赠送本手机"
                     ></TextView>
                 <TextView
                     android:layout_width="wrap_content"
@@ -145,7 +145,7 @@
                     android:layout_marginBottom="10dp"
                     android:textColor="#d641d8"
                     android:textStyle="bold"
-                    android:textSize="18sp"
+                    android:textSize="24sp"
                     android:gravity="center_horizontal|bottom"
                     android:background="#00000000"
                     android:singleLine="true"

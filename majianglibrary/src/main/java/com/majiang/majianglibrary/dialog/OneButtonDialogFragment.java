@@ -76,8 +76,8 @@ public class OneButtonDialogFragment extends DialogFragment {
         StyleSpan span5 = new StyleSpan(Typeface.BOLD);
         StyleSpan span6 = new StyleSpan(Typeface.BOLD);
 
-        int position1 = content.indexOf("开心娱乐");
-        int position2 = content.indexOf("乐",position1+4);
+        int position1 = content.indexOf("严禁赌博");
+        int position2 = content.indexOf("博",position1+4);
         Log.e("------------>","position1="+position1+";position2="+position2);
         sp.setSpan(span1,position1,position1+4, Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
         sp.setSpan(span2,position2,position2+1, Spanned.SPAN_INCLUSIVE_EXCLUSIVE);

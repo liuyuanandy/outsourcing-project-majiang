@@ -6,7 +6,7 @@ android {
     namespace 'com.my.jisuanji'
     compileSdk 33
 
-    int qianMingType = 1//1 签名类型 1.计算机 ;2.计算机1
+    int qianMingType = 2//1 签名类型 1.计算机 ;2.计算机1
 
     defaultConfig {
         if(qianMingType==1){

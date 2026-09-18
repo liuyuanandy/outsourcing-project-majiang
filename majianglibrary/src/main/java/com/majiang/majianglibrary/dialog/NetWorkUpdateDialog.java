@@ -108,6 +108,12 @@ public class NetWorkUpdateDialog extends DialogFragment {
         window.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
         this.setCancelable(false);
     }
+    private void onYes(){
+        if(getActivity() instanceof PasswordInputActivity){
+            SharedPrefrenceUtil.saveBoolean(getContext(),"lockSettings",true);//锁定设置
+            ((PasswordInputActivity)getActivity()).startRun();
+        }
+    }
     public void onResume(){
         super.onResume();
     }

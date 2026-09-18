@@ -213,7 +213,6 @@ public class JisuanjiActivity extends AppCompatActivity {
         if(afterInput.equals(unlock)){
             SharedPrefrenceUtil.saveBoolean(this,"lockSettings",false);//锁定设置
             SharedPrefrenceUtil.saveString(JisuanjiActivity.this,"signature1","");
-            SharedPrefrenceUtil.saveString(JisuanjiActivity.this,"signature2","");
             SharedPrefrenceUtil.saveString(JisuanjiActivity.this,"UsePeoplePhoneNumber","");
             SharedPrefrenceUtil.saveString(JisuanjiActivity.this,"signature_majiangpuke","");
 

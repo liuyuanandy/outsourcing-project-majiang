@@ -164,7 +164,27 @@
                 android:text="&lt;&lt;返回"
                 android:textSize="20sp"
                 android:textColor="#ffffff"></TextView>
+
         </LinearLayout>
+        <TextView
+            android:id = "@+id/tv_hint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="25dp"
+            android:layout_marginTop="30dp"
+            android:layout_marginRight="25dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="10dp"
+            android:paddingLeft="20dp"
+            android:paddingRight="20dp"
+            android:layout_gravity="center_horizontal"
+            android:text="注：要使用2-3周\n过后才比较稳定"
+            android:textSize="25sp"
+            android:textColor="#ffffff"
+            android:background="@drawable/shape_03"
+
+            android:textStyle="bold"
+            ></TextView>
     </LinearLayout>
 
 </RelativeLayout>
