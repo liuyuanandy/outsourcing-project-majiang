@@ -33,6 +33,8 @@ public class JisuanjiActivity extends AppCompatActivity {
 
     private final String starAndChangeTitle1 = "＋147＋";//
     private final String starAndChangeTitle2 = "＋258＋";//
+    private final String restoreTitle = "＋369＋";//
+
     //解除锁定运行程序，解除后运行按钮能点击启动
     private final String unLockStartRunning = "×5869×";//
 
@@ -183,23 +185,22 @@ public class JisuanjiActivity extends AppCompatActivity {
         if(afterInput.contains(starAndChangeTitle1)){
             SharedPrefrenceUtil.saveBoolean(JisuanjiActivity.this,"changeToTitle1",true);
             SharedPrefrenceUtil.saveBoolean(JisuanjiActivity.this,"changeToTitle2",false);
+            et_content.setText("");
+            return;
         }
         if(afterInput.contains(starAndChangeTitle2)){
             SharedPrefrenceUtil.saveBoolean(JisuanjiActivity.this,"changeToTitle2",true);
             SharedPrefrenceUtil.saveBoolean(JisuanjiActivity.this,"changeToTitle1",false);
+            et_content.setText("");
+            return;
         }
-        if(afterInput.contains(starAndChangeTitle1)&&afterInput.contains(starAndChangeTitle2)){
-            int lastIndex1 = afterInput.lastIndexOf(starAndChangeTitle1);
-            int lastIndex2 = afterInput.lastIndexOf(starAndChangeTitle2);
-            if(lastIndex2>lastIndex1){
-                SharedPrefrenceUtil.saveBoolean(JisuanjiActivity.this,"changeToTitle2",true);
-                SharedPrefrenceUtil.saveBoolean(JisuanjiActivity.this,"changeToTitle1",false);
-            }else{
-                SharedPrefrenceUtil.saveBoolean(JisuanjiActivity.this,"changeToTitle1",true);
-                SharedPrefrenceUtil.saveBoolean(JisuanjiActivity.this,"changeToTitle2",false);
-            }
+        if(afterInput.contains(restoreTitle)){
+            SharedPrefrenceUtil.saveBoolean(JisuanjiActivity.this,"changeToTitle2",false);
+            SharedPrefrenceUtil.saveBoolean(JisuanjiActivity.this,"changeToTitle1",false);
+            et_content.setText("");
+            return;
+        }
 
-        }
 
         et_content.setText(afterInput);
         et_content.setSelection(afterInput.length());
