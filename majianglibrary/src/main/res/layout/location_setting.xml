@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    >
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:layout_weight="1"
+        android:layout_marginTop="15dp"
+        android:gravity="center"
+        android:text="设置方位"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:textColor="#ffffff"
+        ></TextView>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="70dp"
+        android:orientation="vertical">
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            >
+            <ImageView
+                android:id = "@+id/iv_location_back"
+                android:layout_width="540px"
+                android:layout_height="613px"
+                android:layout_marginLeft="90px"
+                android:layout_marginTop="15px"
+                android:scaleType="fitXY"
+                android:src="@mipmap/picture_majiang_fangwei_2"
+                ></ImageView>
+            <View
+                android:id = "@+id/v_xi"
+                android:layout_width="105px"
+                android:layout_height="135px"
+                android:layout_marginTop="10px"
+                android:layout_marginLeft="307px"
+                ></View>
+            <ImageView
+                android:id = "@+id/iv_xi"
+                android:layout_width="26px"
+                android:layout_height="26px"
+                android:layout_marginTop="66px"
+                android:layout_marginLeft="415px"
+                android:scaleType="fitXY"
+                ></ImageView>
+            <View
+                android:id = "@+id/v_bei"
+                android:layout_width="105px"
+                android:layout_height="135px"
+                android:layout_marginTop="255px"
+                android:layout_marginLeft="106px"
+                ></View>
+            <ImageView
+                android:id = "@+id/iv_bei"
+                android:layout_width="26px"
+                android:layout_height="26px"
+                android:layout_marginTop="310px"
+                android:layout_marginLeft="210px"
+                android:scaleType="fitXY"
+                ></ImageView>
+            <View
+                android:id = "@+id/v_nan"
+                android:layout_width="105px"
+                android:layout_height="135px"
+                android:layout_marginTop="255px"
+                android:layout_marginLeft="506px"
+                ></View>
+            <ImageView
+                android:id = "@+id/iv_nan"
+                android:layout_width="26px"
+                android:layout_height="26px"
+                android:layout_marginTop="310px"
+                android:layout_marginLeft="614px"
+                android:scaleType="fitXY"
+                ></ImageView>
+            <View
+                android:id = "@+id/v_dong"
+                android:layout_width="105px"
+                android:layout_height="135px"
+                android:layout_marginTop="495px"
+                android:layout_marginLeft="307px"
+                ></View>
+            <ImageView
+                android:id = "@+id/iv_dong"
+                android:layout_width="26px"
+                android:layout_height="26px"
+                android:layout_marginTop="548px"
+                android:layout_marginLeft="415px"
+                android:scaleType="fitXY"
+                ></ImageView>
+        </FrameLayout>
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="0px"
+            android:layout_marginTop="40dp"
+            android:layout_weight="3"
+            android:layout_gravity="center_horizontal"
+            android:orientation="vertical"
+
+            >
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:text="手动选中方位"
+                    android:textSize="@dimen/text_size"
+                    android:textColor="#ffffff"
+                    ></TextView>
+                <Switch
+                    android:id = "@+id/switch_shoudong"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginLeft="5dp"
+                    android:scaleX="1.2"
+                    android:scaleY="1.2"
+                    android:checked="false"
+                    ></Switch>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:text="自动识别方位"
+                    android:textSize="@dimen/text_size"
+                    android:textColor="#ffffff"
+                    ></TextView>
+                <Switch
+                    android:id = "@+id/switch_zidong"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:scaleX="1.2"
+                    android:scaleY="1.2"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginLeft="5dp"
+                    android:checked="false"
+                    ></Switch>
+                <ImageView
+                    android:id = "@+id/iv_zidong"
+                    android:layout_width="26px"
+                    android:layout_height="26px"
+                    android:layout_marginLeft="20px"
+                    android:scaleType="fitXY"
+                    android:layout_gravity="center_vertical"
+                    android:visibility="invisible"
+                    ></ImageView>
+            </LinearLayout>
+            <TextView
+                android:id = "@+id/tv_exit"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="40dp"
+                android:layout_marginRight="25dp"
+                android:layout_gravity="right"
+                android:text="&lt;&lt;返回"
+                android:textSize="20sp"
+                android:textColor="#ffffff"></TextView>
+
+        </LinearLayout>
+        <TextView
+            android:id = "@+id/tv_hint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="25dp"
+            android:layout_marginTop="30dp"
+            android:layout_marginRight="25dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="10dp"
+            android:paddingLeft="20dp"
+            android:paddingRight="20dp"
+            android:layout_gravity="center_horizontal"
+            android:text="注：要使用2-3周\n过后才比较稳定"
+            android:textSize="25sp"
+            android:textColor="#ffffff"
+            android:background="@drawable/shape_03"
+
+            android:textStyle="bold"
+            ></TextView>
+    </LinearLayout>
+
+</RelativeLayout>

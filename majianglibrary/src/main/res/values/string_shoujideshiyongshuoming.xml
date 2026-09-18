@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name = "shoujideshiyongshuoming_01">防扑克麻将作弊手机的使用\n检测作弊麻将机。打开麻将机电源把手机放在色子盘上面。亮灯表示麻将机有问题</string>
+    <string name = "shoujideshiyongshuoming_02">检测普通药水扑克。打开手机手电筒对准扑克背面，背面与正面有对应的数字表示作弊牌</string>
+    <string name = "shoujideshiyongshuoming_03">检测普通药水麻将。打开手机手电筒对准麻将，两头或背面。上面会显示与正面相对应的数字。表示为作弊麻将</string>
+    <string name = "shoujideshiyongshuoming_04">检测高级1对1药水扑克。打开摄像头，对准扑克牌背面上面会显示与正面相对应的数字</string>
+    <string name = "shoujideshiyongshuoming_05">检测高级1对1药水麻将。打开摄像头，对准麻将背面或两头会显示与正面相对应的数字</string>
+    <string name = "shoujideshiyongshuoming_06">注意事项。请勿使用前置摄像头 切记，使用前置摄像头后会导致前后摄像头都无法使用，再也无法识别高级1对1的扑克麻将了。除非恢复出厂设置。</string>
+</resources>

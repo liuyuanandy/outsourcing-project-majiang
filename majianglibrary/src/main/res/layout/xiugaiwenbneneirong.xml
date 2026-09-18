@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:orientation="vertical"
+    >
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="20dp"
+        android:layout_marginRight="20dp"
+        android:src = "@mipmap/img_back"
+        android:alpha="0.3"
+        android:scaleType="fitCenter"
+        android:layout_centerInParent="true"
+        ></ImageView>
+    <ImageView
+        android:id = "@+id/iv_return"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginLeft="25dp"
+        android:layout_marginTop="15dp"
+        android:scaleType="fitXY"
+        android:src = "@mipmap/icon_return"></ImageView>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:layout_weight="1"
+        android:layout_marginTop="15dp"
+        android:gravity="center"
+        android:text="修改文本内容"
+        android:textSize="20sp"
+        android:textColor="#ffffff"
+        ></TextView>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_centerVertical="true"
+        >
+        <TextView
+            android:id = "@+id/tv_orignal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="20dp"
+            android:layout_marginRight="20dp"
+            android:gravity="center_horizontal"
+            android:textSize="18sp"
+            android:text = "原文本内容:"
+            android:textColor="#f0f0f0"
+            ></TextView>
+        <EditText
+            android:id = "@+id/et_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="20dp"
+            android:layout_marginRight="20dp"
+            android:layout_marginTop="40dp"
+            android:textSize="18sp"
+            android:text = ""
+            android:hint="请输入新文本内容"
+            android:textColorHint="#f0f0f0"
+            android:textColor="#ffffff"></EditText>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="40dp"
+            android:layout_marginLeft="30dp"
+            android:layout_marginRight="30dp"
+            android:orientation="horizontal">
+            <View
+                android:layout_width="0px"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                ></View>
+            <TextView
+                android:id = "@+id/tv_sure"
+                android:layout_width="0px"
+                android:layout_height="50dp"
+                android:layout_weight="2"
+                android:layout_gravity="center_vertical"
+                android:gravity="center"
+                android:text="确定"
+                android:textColor="#333333"
+                android:textStyle="bold"
+                android:textSize="18sp"
+                android:background="@drawable/white_back"
+                ></TextView>
+            <View
+                android:layout_width="0px"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                ></View>
+        </LinearLayout>
+    </LinearLayout>
+</RelativeLayout>

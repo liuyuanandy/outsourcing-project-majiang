@@ -1,0 +1,364 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@mipmap/icon_home_back"
+    android:orientation="vertical"
+    >
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        >
+        <View
+            android:id = "@+id/v_top_back"
+            android:layout_width="720px"
+            android:layout_height="840px"
+            android:background="#20000000"
+            >
+        </View>
+        <ImageView
+            android:id = '@+id/iv_xi'
+            android:layout_width="100px"
+            android:layout_height="128px"
+            android:layout_marginLeft="310px"
+            android:layout_marginTop="40px"
+            android:scaleType="fitXY"
+            android:src = "@mipmap/icon_fangwei_3"></ImageView>
+        <ImageView
+            android:id = '@+id/iv_bei'
+            android:layout_width="100px"
+            android:layout_height="128px"
+            android:layout_marginLeft="50px"
+            android:layout_marginTop="360px"
+            android:scaleType="fitXY"
+            android:src = "@mipmap/icon_fangwei_4"></ImageView>
+        <ImageView
+            android:id = '@+id/iv_logo'
+            android:layout_width="324px"
+            android:layout_height="324px"
+            android:layout_marginLeft="198px"
+            android:layout_marginTop="260px"
+            android:scaleType="fitXY"
+            android:src = "@mipmap/icon_home_logo_2"></ImageView>
+        <ImageView
+            android:id = '@+id/iv_nan'
+            android:layout_width="100px"
+            android:layout_height="128px"
+            android:layout_marginLeft="570px"
+            android:layout_marginTop="360px"
+            android:scaleType="fitXY"
+            android:src = "@mipmap/icon_fangwei_2"></ImageView>
+        <ImageView
+            android:id = '@+id/iv_dong'
+            android:layout_width="100px"
+            android:layout_height="128px"
+            android:layout_marginLeft="310px"
+            android:layout_marginTop="690px"
+            android:scaleType="fitXY"
+            android:src = "@mipmap/icon_fangwei_1"></ImageView>
+    </FrameLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0px"
+        android:layout_weight="3"
+        android:orientation="vertical"
+        >
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            >
+            <View
+                android:id = "@+id/v_pindian_1"
+                android:layout_width="150px"
+                android:layout_height="100px"
+                android:layout_marginLeft="50px"
+                android:layout_marginTop="60px"
+                ></View>
+            <TextView
+                android:id = "@+id/tv_pindian_1"
+                android:layout_width="90px"
+                android:layout_height="60px"
+                android:layout_marginLeft="50px"
+                android:layout_marginTop="80px"
+                android:gravity="center|right"
+                android:text="频点"
+                android:textColor="@color/selected"
+                android:textStyle="bold"
+                android:textSize="40px"
+                ></TextView>
+            <ImageView
+                android:id = "@+id/iv_pindian_1"
+                android:layout_width="30px"
+                android:layout_height="30px"
+                android:layout_marginLeft="150px"
+                android:layout_marginTop="95px"
+                android:scaleType="fitXY"
+                android:src="@mipmap/pingdian01_selected"
+                ></ImageView>
+            <View
+                android:id = "@+id/v_pindian_2"
+                android:layout_width="150px"
+                android:layout_height="100px"
+                android:layout_marginLeft="200px"
+                android:layout_marginTop="60px"
+                ></View>
+            <TextView
+                android:id = "@+id/tv_pindian_2"
+                android:layout_width="90px"
+                android:layout_height="60px"
+                android:layout_marginLeft="200px"
+                android:layout_marginTop="80px"
+                android:gravity="center|right"
+                android:text="频点"
+                android:textColor="@color/white"
+                android:textStyle="bold"
+                android:textSize="40px"
+                ></TextView>
+            <ImageView
+                android:id = "@+id/iv_pindian_2"
+                android:layout_width="30px"
+                android:layout_height="30px"
+                android:layout_marginLeft="300px"
+                android:layout_marginTop="95px"
+                android:scaleType="fitXY"
+                android:src="@mipmap/pingdian01_unselected"
+                ></ImageView>
+            <View
+                android:id = "@+id/v_pindian_3"
+                android:layout_width="150px"
+                android:layout_height="100px"
+                android:layout_marginLeft="350px"
+                android:layout_marginTop="60px"
+                ></View>
+            <TextView
+                android:id = "@+id/tv_pindian_3"
+                android:layout_width="90px"
+                android:layout_height="60px"
+                android:layout_marginLeft="350px"
+                android:layout_marginTop="80px"
+                android:gravity="center|right"
+                android:text="频点"
+                android:textColor="@color/white"
+                android:textStyle="bold"
+                android:textSize="40px"
+                ></TextView>
+            <ImageView
+                android:id = "@+id/iv_pindian_3"
+                android:layout_width="30px"
+                android:layout_height="30px"
+                android:layout_marginLeft="450px"
+                android:layout_marginTop="95px"
+                android:scaleType="fitXY"
+                android:src="@mipmap/pingdian01_unselected"
+                ></ImageView>
+            <View
+                android:id = "@+id/v_pindian_4"
+                android:layout_width="150px"
+                android:layout_height="100px"
+                android:layout_marginLeft="500px"
+                android:layout_marginTop="60px"
+                ></View>
+            <TextView
+                android:id = "@+id/tv_pindian_4"
+                android:layout_width="90px"
+                android:layout_height="60px"
+                android:layout_marginLeft="500px"
+                android:layout_marginTop="80px"
+                android:gravity="center|right"
+                android:text="频点"
+                android:textColor="@color/white"
+                android:textStyle="bold"
+                android:textSize="40px"
+                ></TextView>
+            <ImageView
+                android:id = "@+id/iv_pindian_4"
+                android:layout_width="30px"
+                android:layout_height="30px"
+                android:layout_marginLeft="600px"
+                android:layout_marginTop="95px"
+                android:scaleType="fitXY"
+                android:src="@mipmap/pingdian01_unselected"
+                ></ImageView>
+        </FrameLayout>
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <ImageView
+                android:id = "@+id/v_number_setting"
+                android:layout_width="130px"
+                android:layout_height="70px"
+                android:layout_marginLeft="50px"
+                android:layout_marginTop="80px"
+                android:src = "@mipmap/main_item_back"
+                android:scaleType="fitXY"
+                ></ImageView>
+            <TextView
+                android:id = "@+id/tv_number_setting"
+                android:layout_width="130px"
+                android:layout_height="70px"
+                android:layout_marginLeft="50px"
+                android:layout_marginTop="80px"
+                android:gravity="center"
+                android:text="设置张数"
+                android:textColor="#333333"
+                android:textStyle="bold"
+                android:textSize="28px"
+                ></TextView>
+            <ImageView
+                android:id = "@+id/v_play_setting"
+                android:layout_width="130px"
+                android:layout_height="70px"
+                android:layout_marginLeft="206px"
+                android:layout_marginTop="80px"
+                android:src = "@mipmap/main_item_back"
+                android:scaleType="fitXY"
+                ></ImageView>
+            <TextView
+                android:id = "@+id/tv_play_setting"
+                android:layout_width="130px"
+                android:layout_height="70px"
+                android:layout_marginLeft="206px"
+                android:layout_marginTop="80px"
+                android:gravity="center"
+                android:text="设置打法"
+                android:textColor="#333333"
+                android:textStyle="bold"
+                android:textSize="28px"
+                ></TextView>
+
+            <ImageView
+                android:id = "@+id/v_dase_setting"
+                android:layout_width="130px"
+                android:layout_height="70px"
+                android:layout_marginLeft="362px"
+                android:layout_marginTop="80px"
+                android:src = "@mipmap/main_item_back"
+                android:scaleType="fitXY"
+                ></ImageView>
+            <TextView
+                android:id = "@+id/tv_dase_setting"
+                android:layout_width="130px"
+                android:layout_height="70px"
+                android:layout_marginLeft="362px"
+                android:layout_marginTop="80px"
+                android:gravity="center"
+                android:text="设置打色"
+                android:textColor="#333333"
+                android:textStyle="bold"
+                android:textSize="28px"
+                ></TextView>
+            <ImageView
+                android:id = "@+id/v_location_setting"
+                android:layout_width="130px"
+                android:layout_height="70px"
+                android:layout_marginLeft="518px"
+                android:layout_marginTop="80px"
+                android:src = "@mipmap/main_item_back"
+                android:scaleType="fitXY"
+                ></ImageView>
+            <TextView
+                android:id = "@+id/tv_location_setting"
+                android:layout_width="130px"
+                android:layout_height="70px"
+                android:layout_marginLeft="518px"
+                android:layout_marginTop="80px"
+                android:gravity="center"
+                android:text="设置方位"
+                android:textColor="#333333"
+                android:textStyle="bold"
+                android:textSize="28px"
+                ></TextView>
+        </FrameLayout>
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <ImageView
+                android:id = "@+id/v_type"
+                android:layout_width="130px"
+                android:layout_height="70px"
+                android:layout_marginLeft="50px"
+                android:layout_marginTop="40px"
+                android:src = "@mipmap/main_item_back"
+                android:scaleType="fitXY"
+                ></ImageView>
+            <TextView
+                android:id = "@+id/tv_type"
+                android:layout_width="130px"
+                android:layout_height="70px"
+                android:layout_marginLeft="50px"
+                android:layout_marginTop="40px"
+                android:gravity="center"
+                android:text="设置牌型"
+                android:textColor="#333333"
+                android:textStyle="bold"
+                android:textSize="28px"
+                ></TextView>
+            <ImageView
+                android:id = "@+id/v_jihuo_mode"
+                android:layout_width="130px"
+                android:layout_height="70px"
+                android:layout_marginLeft="206px"
+                android:layout_marginTop="40px"
+                android:src = "@mipmap/main_item_back"
+                android:scaleType="fitXY"
+                ></ImageView>
+            <TextView
+                android:id = "@+id/tv_jihuo_mode"
+                android:layout_width="130px"
+                android:layout_height="70px"
+                android:layout_marginLeft="206px"
+                android:layout_marginTop="40px"
+                android:gravity="center"
+                android:text="启动程序"
+                android:textColor="#333333"
+                android:textStyle="bold"
+                android:textSize="28px"
+                ></TextView>
+
+            <ImageView
+                android:id = "@+id/v_mianfeishengji"
+                android:layout_width="130px"
+                android:layout_height="70px"
+                android:layout_marginLeft="362px"
+                android:layout_marginTop="40px"
+                android:src = "@mipmap/main_item_back"
+                android:scaleType="fitXY"
+                ></ImageView>
+            <TextView
+                android:id = "@+id/tv_mianfeishengji"
+                android:layout_width="130px"
+                android:layout_height="70px"
+                android:layout_marginLeft="362px"
+                android:layout_marginTop="40px"
+                android:gravity="center"
+                android:text="免费升级"
+                android:textColor="#333333"
+                android:textStyle="bold"
+                android:textSize="28px"
+                ></TextView>
+            <ImageView
+                android:id = "@+id/v_xuzhi"
+                android:layout_width="130px"
+                android:layout_height="70px"
+                android:layout_marginLeft="518px"
+                android:layout_marginTop="40px"
+                android:src = "@mipmap/main_item_back"
+                android:scaleType="fitXY"
+                ></ImageView>
+            <TextView
+                android:id = "@+id/tv_xuzhi"
+                android:layout_width="130px"
+                android:layout_height="70px"
+                android:layout_marginLeft="518px"
+                android:layout_marginTop="40px"
+                android:gravity="center"
+                android:text="技术咨询"
+                android:textColor="#333333"
+                android:textStyle="bold"
+                android:textSize="28px"
+                ></TextView>
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id = "@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:orientation="vertical"
+    >
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="20dp"
+        android:layout_marginRight="20dp"
+        android:src = "@mipmap/img_back"
+        android:alpha="0.3"
+        android:scaleType="fitCenter"
+        android:layout_centerInParent="true"
+        android:visibility="gone"
+        ></ImageView>
+    <ImageView
+        android:id = "@+id/iv_return"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginLeft="25dp"
+        android:layout_marginTop="5dp"
+        android:scaleType="fitXY"
+        android:src = "@mipmap/icon_return"></ImageView>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:layout_weight="1"
+        android:layout_marginTop="5dp"
+        android:gravity="center"
+        android:text="识别作弊扑克/麻将"
+        android:textSize="20sp"
+        android:textColor="#333333"
+        ></TextView>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        >
+        <ScrollView
+            android:id = "@+id/scrollView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginTop="50dp"
+            android:layout_marginBottom="5dp"
+            >
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                >
+
+                <ImageView
+                    android:id = "@+id/iv_1"
+                    android:layout_width="match_parent"
+                    android:layout_height="450dp"
+                    android:layout_marginLeft="25dp"
+                    android:layout_marginRight="25dp"
+                    android:scaleType="fitXY"
+                    android:src = "@mipmap/shibiepukemajiang_01"
+                    ></ImageView>
+
+                <ImageView
+                    android:id = "@+id/iv_2"
+                    android:layout_width="match_parent"
+                    android:layout_height="130dp"
+                    android:layout_marginLeft="25dp"
+                    android:layout_marginRight="25dp"
+                    android:layout_marginTop="10dp"
+                    android:scaleType="fitXY"
+                    android:src = "@mipmap/shibiepukemajiang_02"
+                    ></ImageView>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="25dp"
+                    android:layout_marginRight="25dp"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/shibeipukemajiang_01"
+                    android:textSize="17sp"
+                    android:textColor="#333333"
+                    ></TextView>
+            </LinearLayout>
+        </ScrollView>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            >
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="250dp"
+                android:layout_marginLeft="25dp"
+                android:layout_marginRight="25dp"
+                android:background="@drawable/sin_back"
+                >
+                <com.majiang.majianglibrary.bean.DrawingView
+                    android:id ="@+id/drawingView"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="10dp"
+                    android:layout_centerHorizontal="true"
+                    android:textColor="@color/colorB33026"
+                    android:textSize="18sp"
+                    android:gravity="center"
+                    android:text="使用人签名"
+                    ></TextView>
+            </RelativeLayout>
+            <LinearLayout
+                android:id = "@+id/linear_bottom"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:orientation="horizontal">
+                <View
+                    android:layout_width="0px"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    ></View>
+                <TextView
+                    android:id = "@+id/tv_clear"
+                    android:layout_width="0px"
+                    android:layout_height="40dp"
+                    android:layout_weight="3"
+                    android:layout_gravity="center_vertical"
+                    android:gravity="center"
+                    android:text="清除签名"
+                    android:textColor="@color/color2977ef"
+                    android:textStyle="bold"
+                    android:textSize="20sp"
+                    android:background="@drawable/yellow_back"
+                    ></TextView>
+                <View
+                    android:layout_width="0px"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    ></View>
+                <TextView
+                    android:id = "@+id/tv_save"
+                    android:layout_width="0px"
+                    android:layout_height="40dp"
+                    android:layout_gravity="center_vertical"
+                    android:layout_weight="3"
+                    android:gravity="center"
+                    android:text="保存签名"
+                    android:textColor="@color/color2977ef"
+                    android:textStyle="bold"
+                    android:textSize="20sp"
+                    android:background="@drawable/yellow_back"
+                    ></TextView>
+                <View
+                    android:layout_width="0px"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    ></View>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+    <include
+        android:id = "@+id/see_big_pic"
+        layout="@layout/see_big_pic" />
+
+</RelativeLayout>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id = "@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:orientation="vertical"
+    >
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="20dp"
+        android:layout_marginRight="20dp"
+        android:src = "@mipmap/img_back"
+        android:alpha="0.3"
+        android:scaleType="fitCenter"
+        android:layout_centerInParent="true"
+        android:visibility="gone"
+        ></ImageView>
+    <ImageView
+        android:id = "@+id/iv_return"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginLeft="25dp"
+        android:layout_marginTop="15dp"
+        android:scaleType="fitXY"
+        android:src = "@mipmap/icon_return"></ImageView>
+    <TextView
+        android:id = "@+id/tv_title"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:layout_weight="1"
+        android:layout_marginTop="15dp"
+        android:gravity="center"
+        android:text="技术咨询"
+        android:textSize="20sp"
+        android:textColor="#333333"
+        ></TextView>
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="70dp"
+        android:layout_marginBottom="25dp"
+        >
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            >
+            <ImageView
+                android:id="@+id/iv_qr"
+                android:layout_width="match_parent"
+                android:layout_height="300dp"
+                android:layout_marginTop="30dp"
+                android:layout_marginLeft="50dp"
+                android:layout_marginRight="50dp"
+                android:scaleType="fitXY"
+                android:src = "@mipmap/qr_zixun_4"
+                ></ImageView>
+            <TextView
+                android:id = "@+id/tv_des"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="50dp"
+                android:layout_marginLeft="25dp"
+                android:layout_marginRight="25dp"
+                android:text="@string/zhuanjiazixun"
+                android:textSize="20sp"
+                android:textColor="#333333"
+                ></TextView>
+        </LinearLayout>
+
+    </ScrollView>
+</RelativeLayout>

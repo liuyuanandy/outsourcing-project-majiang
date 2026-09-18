@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:orientation="vertical"
+    >
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="20dp"
+        android:layout_marginRight="20dp"
+        android:src = "@mipmap/img_back"
+        android:alpha="0.3"
+        android:scaleType="fitCenter"
+        android:layout_centerInParent="true"
+        ></ImageView>
+    <ImageView
+        android:id = "@+id/iv_return"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginLeft="25dp"
+        android:layout_marginTop="15dp"
+        android:scaleType="fitXY"
+        android:src = "@mipmap/icon_return"></ImageView>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:layout_weight="1"
+        android:layout_marginTop="15dp"
+
+        android:gravity="center"
+        android:text="麻将技巧"
+        android:textSize="20sp"
+        android:textColor="#ffffff"
+        ></TextView>
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="70dp"
+        android:layout_marginBottom="25dp"
+        >
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="25dp"
+            android:layout_marginRight="25dp"
+            android:text="@string/jiqiao"
+            android:textSize="16sp"
+            android:textColor="#ffffff"
+            ></TextView>
+    </ScrollView>
+</RelativeLayout>

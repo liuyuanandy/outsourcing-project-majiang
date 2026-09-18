@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="selected">#3fcff3</color>
+    <color name="selected2">#FFFF01</color>
+
+
+    <color name="background">#273ade</color>
+    <color name = "background_1">#024d12</color>
+    <color name = "background_2">#273ade</color>
+    <color name = "colorFFFF01">#ffff01</color>
+    <color name = "colorB33026">#b33026</color>
+    <color name = "color901935">#901935</color>
+
+    <color name="colorb3ef45">#b3ef45</color>
+    <color name="color242424">#242424</color>
+    <color name="coloreac518">#eac518</color>
+    <color name = "color2977ef">#2977ef</color>
+    <color name = "color2ca50b">#2ca50b</color>
+    <color name="color999999">#999999</color>
+    <color name="color333333">#333333</color>
+    <color name="colorE24A49">#E24A49</color>
+    <color name="color16A9FF">#16A9FF</color>
+    <color name="color1fc758">#1fc758</color>
+    <color name="color26b6e8">#26b6e8</color>
+
+
+    <color name = "color60BDBDBD">#60BDBDBD</color>
+
+
+
+
+
+
+
+
+</resources>

@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">电话</string>
+    <string name="home_top_text_1">麻将定制娱乐游戏</string>
+    <string name="home_top_text_2">珍爱家庭 健康娱乐</string>
+    <string name="home_top_text_3">魔术表演 设计专用</string>
+    <string name="home_top_text_4">防扑克麻将作弊专用手机</string>
+    <string name="jing_gao_1">警告:系统仅用于魔术表演娱乐交流,请勿他用</string>
+    <string name="jing_gao_2">本手机为非卖品,沉迷赌博的朋友\n学习戒赌反赌知识后老师免费赠送\n另外赠送一套6合一全能防作弊检测器一套\n仅用于戒赌防作弊学习交流使用，严禁赌博!</string>
+    <string name="jing_gao_3">本软件为牌友提供学习技巧玩法打法交流\n也为以后开发游戏作参考借鉴使用\n赌博是违法行为 作弊是犯罪行为 请远离</string>
+</resources>

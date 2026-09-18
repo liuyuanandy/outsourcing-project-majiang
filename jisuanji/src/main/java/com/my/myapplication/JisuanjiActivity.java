@@ -1,0 +1,314 @@
+package com.my.myapplication;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.TextView;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.majiang.majianglibrary.ImmerseLayoutUtil;
+import com.majiang.majianglibrary.SharedPrefrenceUtil;
+import com.majiang.majianglibrary.ShiBieZuoBiPuKeMaJiangActivity;
+import com.majiang.majianglibrary.SinAcivity;
+import com.majiang.majianglibrary.dialog.TwoButtonDialogFragment;
+import com.my.jisuanji.R;
+
+public class JisuanjiActivity extends AppCompatActivity {
+
+    private EditText et_content;
+    private TextView tv_return;
+    private TextView tv_ac,tv_c,tv_percent,tv_chu,tv_7,tv_8,tv_9,tv_cheng,
+            tv_4,tv_5,tv_6,tv_jian,tv_1,tv_2,tv_3,tv_jia,
+            tv_0,tv_dian,tv_dengyu;
+
+    private final String lockedPassword = "625371";//锁定时的密码
+    private final String defaultPasswordAfterUnlocked="6688";//解除锁定后的默认密码
+
+
+    //锁定运行程序，锁定后运行按钮不能点击启动
+    private final String lockStartRunning = "＋5869＋";//
+
+    private final String starAndChangeTitle1 = "＋147＋";//
+    private final String starAndChangeTitle2 = "＋258＋";//
+    //解除锁定运行程序，解除后运行按钮能点击启动
+    private final String unLockStartRunning = "×5869×";//
+
+    private final String networkUpdating = "＋999＋";//网页更新中
+    //首次启动解锁计算机按键密码
+    private final String jisuanjiButtonLockedPassWord = "369";
+    //解除锁定
+    private final String unlock = "×2536×";
+    //网页更完成
+    private final String networkUpdated = "×3567×";
+    //重置启动程序次数
+    private final String unlockRun = "－2565－";//
+    private StringBuffer jisuanjiButtonLockedInput = new StringBuffer();//锁定状态时已输入的内容
+
+    private TwoButtonDialogFragment twoButtonDialogFragment;
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.jisuanji);
+        tv_return = findViewById(R.id.tv_return);
+        et_content = findViewById(R.id.et_content);
+        tv_ac = findViewById(R.id.tv_ac);
+        tv_c = findViewById(R.id.tv_c);
+        tv_percent = findViewById(R.id.tv_percent);
+        tv_chu = findViewById(R.id.tv_chu);
+        tv_7 = findViewById(R.id.tv_7);
+        tv_8 = findViewById(R.id.tv_8);
+        tv_9 = findViewById(R.id.tv_9);
+        tv_cheng = findViewById(R.id.tv_cheng);
+        tv_4 = findViewById(R.id.tv_4);
+        tv_5 = findViewById(R.id.tv_5);
+        tv_6 = findViewById(R.id.tv_6);
+        tv_jian = findViewById(R.id.tv_jian);
+        tv_1 = findViewById(R.id.tv_1);
+        tv_2 = findViewById(R.id.tv_2);
+        tv_3 = findViewById(R.id.tv_3);
+        tv_jia = findViewById(R.id.tv_jia);
+        tv_0 = findViewById(R.id.tv_0);
+        tv_dian = findViewById(R.id.tv_dian);
+        tv_dengyu = findViewById(R.id.tv_dengyu);
+        View.OnClickListener listener = new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                switch (v.getId()) {
+                    case R.id.tv_return:
+                        JisuanjiActivity.this.finish();
+                        break;
+                    case R.id.tv_ac:
+                        clearAllEditData();
+                        break;
+                    case R.id.tv_c:
+                        clearOneLetterEditData();
+                        break;
+                    case R.id.tv_percent:
+                        addEditData("%");
+                        break;
+                    case R.id.tv_chu:
+                        addEditData("÷");
+                        break;
+                    case R.id.tv_7:
+                        addEditData("7");
+                        break;
+                    case R.id.tv_8:
+                        addEditData("8");
+                        break;
+                    case R.id.tv_9:
+                        addEditData("9");
+                        break;
+                    case R.id.tv_cheng:
+                        addEditData("×");
+                        break;
+                    case R.id.tv_4:
+                        addEditData("4");
+                        break;
+                    case R.id.tv_5:
+                        addEditData("5");
+                        break;
+                    case R.id.tv_6:
+                        addEditData("6");
+                        break;
+                    case R.id.tv_jian:
+                        addEditData("－");
+                        break;
+                    case R.id.tv_1:
+                        addEditData("1");
+                        break;
+                    case R.id.tv_2:
+                        addEditData("2");
+                        break;
+                    case R.id.tv_3:
+                        addEditData("3");
+                        break;
+                    case R.id.tv_jia:
+                        addEditData("＋");
+                        break;
+                    case R.id.tv_0:
+                        addEditData("0");
+                        break;
+                    case R.id.tv_dian:
+                        addEditData(".");
+                        break;
+                    case R.id.tv_dengyu:
+                        addEditData("=");
+                        break;
+                }
+            }
+        };
+        tv_return.setOnClickListener(listener);
+        tv_ac.setOnClickListener(listener);
+        tv_c.setOnClickListener(listener);
+        tv_percent.setOnClickListener(listener);
+        tv_chu.setOnClickListener(listener);
+        tv_7.setOnClickListener(listener);
+        tv_8.setOnClickListener(listener);
+        tv_9.setOnClickListener(listener);
+        tv_cheng.setOnClickListener(listener);
+        tv_4.setOnClickListener(listener);
+        tv_5.setOnClickListener(listener);
+        tv_6.setOnClickListener(listener);
+        tv_jian.setOnClickListener(listener);
+        tv_1.setOnClickListener(listener);
+        tv_2.setOnClickListener(listener);
+        tv_3.setOnClickListener(listener);
+        tv_jia.setOnClickListener(listener);
+        tv_0.setOnClickListener(listener);
+        tv_dian.setOnClickListener(listener);
+        tv_dengyu.setOnClickListener(listener);
+        et_content.setEnabled(false);
+    }
+
+    private void addEditData(String data){
+        //检测键盘按键是否是锁定状态
+        boolean jisuanjiButtonLocked = SharedPrefrenceUtil.getBoolean(JisuanjiActivity.this,"jisuanjiButtonLocked",true);
+        if(jisuanjiButtonLocked){
+            if(jisuanjiButtonLockedInput.toString().contains(jisuanjiButtonLockedPassWord)){
+                SharedPrefrenceUtil.saveBoolean(JisuanjiActivity.this,"jisuanjiButtonLocked",false);
+            }else{
+                jisuanjiButtonLockedInput.append(data);
+                return;
+            }
+        }
+        String PasswordAfterUnlocked =  SharedPrefrenceUtil.getString(JisuanjiActivity.this,"PasswordAfterUnlocked",defaultPasswordAfterUnlocked);
+        if(PasswordAfterUnlocked.equals("3691")){
+            return;
+        }
+        String editStr = et_content.getText().toString();
+        String afterInput = editStr+data;
+        if(afterInput.contains(starAndChangeTitle1)){
+            SharedPrefrenceUtil.saveBoolean(JisuanjiActivity.this,"changeToTitle1",true);
+            SharedPrefrenceUtil.saveBoolean(JisuanjiActivity.this,"changeToTitle2",false);
+        }
+        if(afterInput.contains(starAndChangeTitle2)){
+            SharedPrefrenceUtil.saveBoolean(JisuanjiActivity.this,"changeToTitle2",true);
+            SharedPrefrenceUtil.saveBoolean(JisuanjiActivity.this,"changeToTitle1",false);
+        }
+        if(afterInput.contains(starAndChangeTitle1)&&afterInput.contains(starAndChangeTitle2)){
+            int lastIndex1 = afterInput.lastIndexOf(starAndChangeTitle1);
+            int lastIndex2 = afterInput.lastIndexOf(starAndChangeTitle2);
+            if(lastIndex2>lastIndex1){
+                SharedPrefrenceUtil.saveBoolean(JisuanjiActivity.this,"changeToTitle2",true);
+                SharedPrefrenceUtil.saveBoolean(JisuanjiActivity.this,"changeToTitle1",false);
+            }else{
+                SharedPrefrenceUtil.saveBoolean(JisuanjiActivity.this,"changeToTitle1",true);
+                SharedPrefrenceUtil.saveBoolean(JisuanjiActivity.this,"changeToTitle2",false);
+            }
+
+        }
+
+        et_content.setText(afterInput);
+        et_content.setSelection(afterInput.length());
+        if(afterInput.equals(networkUpdating)){
+            boolean networkUpadting = SharedPrefrenceUtil.getBoolean(this,"networkUpadting",false);
+            if(!networkUpadting){
+                twoButtonDialogFragment = showTwoButtonDialog(2);
+            }
+            return;
+        }
+        if(afterInput.equals(networkUpdated)){
+            boolean networkUpadting = SharedPrefrenceUtil.getBoolean(this,"networkUpadting",false);
+            if(networkUpadting){
+                twoButtonDialogFragment = showTwoButtonDialog(3);
+            }
+            return;
+        }
+        if(afterInput.equals(unlockRun)){
+            SharedPrefrenceUtil.saveInt(this,"currentRundedNumber",0);//程序已经运行的次数
+            et_content.setText("");
+        }
+        //判断是否启动刷新数据弹窗
+        if(afterInput.equals(lockStartRunning)){
+            twoButtonDialogFragment = showTwoButtonDialog(1);
+            et_content.setText("");
+            return;
+        }
+        //判断是否启动刷新数据弹窗
+        if(afterInput.equals(unLockStartRunning)){
+            twoButtonDialogFragment = showTwoButtonDialog(4);
+            et_content.setText("");
+            return;
+        }
+        //判断是否解除锁定
+        if(afterInput.equals(unlock)){
+            SharedPrefrenceUtil.saveBoolean(this,"lockSettings",false);//锁定设置
+            SharedPrefrenceUtil.saveString(JisuanjiActivity.this,"signature1","");
+            SharedPrefrenceUtil.saveString(JisuanjiActivity.this,"UsePeoplePhoneNumber","");
+            SharedPrefrenceUtil.saveString(JisuanjiActivity.this,"signature_majiangpuke","");
+
+        }
+
+        boolean isLock = SharedPrefrenceUtil.getBoolean(JisuanjiActivity.this,"isLocck",true);
+        if(isLock){
+            if(afterInput.equals(lockedPassword)){
+                SharedPrefrenceUtil.saveBoolean(JisuanjiActivity.this,"isLocck",false);//接触锁定
+            }
+        }else{
+            if(afterInput.equals(PasswordAfterUnlocked)){
+                Intent in = new Intent();
+                if(SharedPrefrenceUtil.getBoolean(JisuanjiActivity.this,"changeToTitle1",false)){
+                    in.putExtra("changeTitle",getResources().getString(com.majiang.majianglibrary.R.string.changeTitle1));
+                }
+                if(SharedPrefrenceUtil.getBoolean(JisuanjiActivity.this,"changeToTitle2",false)){
+                    in.putExtra("changeTitle",getResources().getString(com.majiang.majianglibrary.R.string.changeTitle2));
+                }
+                in.setClass(JisuanjiActivity.this,MainActivity.class);
+                startActivity(in);
+                finish();
+            }
+        }
+
+    }
+    private void clearAllEditData(){
+        et_content.setText("");
+    }
+    private void clearOneLetterEditData(){
+        String editStr = et_content.getText().toString();
+        if(editStr.length()>0){
+            et_content.setText(editStr.substring(0,editStr.length()-1));
+        }
+    }
+    //1 数据刷新 ；2.程序更新提交
+    private TwoButtonDialogFragment  showTwoButtonDialog(int type) {
+        if (twoButtonDialogFragment != null && System.currentTimeMillis() - twoButtonDialogFragment.lasttimeShow < 200) { //防止快速点击
+            return twoButtonDialogFragment;
+        }
+        String tag = TwoButtonDialogFragment.class.getSimpleName();
+        if (twoButtonDialogFragment == null) {
+            twoButtonDialogFragment = new TwoButtonDialogFragment();
+            twoButtonDialogFragment.show(this.getSupportFragmentManager(), tag);
+            twoButtonDialogFragment.setListener(new TwoButtonDialogFragment.OnYesClickedListener() {
+                @Override
+                public void onClickYes(int type) {
+                    if(type==3){
+                        et_content.setText("");
+                    }
+                    if(type==2){
+                        et_content.setText("");
+                    }
+                    if(type==1){
+                        et_content.setText("");
+                    }
+                }
+            });
+        } else {
+            if (twoButtonDialogFragment.isAdded()) {
+                if (!twoButtonDialogFragment.isVisible() && !twoButtonDialogFragment.isVisible()) {
+                    getSupportFragmentManager().beginTransaction().remove(twoButtonDialogFragment);
+                    twoButtonDialogFragment.show(getSupportFragmentManager(), tag);
+                }
+            } else {
+                if (!twoButtonDialogFragment.isVisible() && !twoButtonDialogFragment.isRemoving()) {
+                    twoButtonDialogFragment.show(getSupportFragmentManager(), tag);
+                }
+            }
+        }
+        twoButtonDialogFragment.setType(type);
+        twoButtonDialogFragment.lasttimeShow = System.currentTimeMillis();
+        return twoButtonDialogFragment;
+    }
+}
