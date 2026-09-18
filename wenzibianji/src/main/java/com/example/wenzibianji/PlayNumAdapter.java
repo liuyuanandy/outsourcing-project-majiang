@@ -18,7 +18,6 @@ public class PlayNumAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
     private Context context;
     private ArrayList<PlayWay> playWays;
 
-
     public PlayNumAdapter(Context context, ArrayList<PlayWay> playWays) {
         this.context = context;
         this.playWays = playWays;

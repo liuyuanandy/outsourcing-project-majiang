@@ -11,12 +11,11 @@ android {
     defaultConfig {
         if(qianMingType==1){
             applicationId "com.my.jisuanji"
-//            manifestPlaceholders = [appName: "计算机"]
-            manifestPlaceholders = [appName: "电话"]
+            manifestPlaceholders = [appName: "计算机"]
         }else{
             applicationId "com.my.jisuanji2"
-//            manifestPlaceholders = [appName: "计算机1"]
-            manifestPlaceholders = [appName: "电话"]
+            manifestPlaceholders = [appName: "计算机1"]
+
         }
         minSdk 21
         targetSdk 33
@@ -80,13 +79,9 @@ android {
                     // 名称+当前版本号
                     def fileName
                     if(qianMingType==1){
-//                        fileName = "计算机_${defaultConfig.versionName}"
-                        fileName = "电话_${defaultConfig.versionName}"
-
+                        fileName = "计算机_${defaultConfig.versionName}"
                     }else{
-                        //                        fileName = "计算机_${defaultConfig.versionName}"
-//
-                        fileName = "电话_${defaultConfig.versionName}"
+                        fileName = "计算机1_${defaultConfig.versionName}"
                     }
                     // 如果有渠道，显示渠道名""
                     if (variant.flavorName != "") {

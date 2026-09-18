@@ -278,6 +278,7 @@ public class MainActivity extends AppCompatActivity {
                         tv_card_num.setText(sb.toString());
                         tv_card_num.setTextColor(getResources().getColor(R.color.color_3a53bd));
                         iv_card_num.setImageResource(R.mipmap.play_method_selected_yellow);
+                        break;
                     }
                 }
                 if(playWay==null){

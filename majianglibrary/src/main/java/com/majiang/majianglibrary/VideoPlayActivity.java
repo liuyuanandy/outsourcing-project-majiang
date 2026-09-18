@@ -49,10 +49,6 @@ public class VideoPlayActivity extends AppCompatActivity {
                 uri = "android.resource://" + getPackageName() + "/" + R.raw.chengxumajiang;
 
                 break;
-            case 6:
-                tv_title.setText("揭秘老千视频");
-                uri = "android.resource://" + getPackageName() + "/" + R.raw.jiemilaoqianshipin;
-                break;
             default:
                 tv_title.setText("检测透视扑克");
                 uri = "android.resource://" + getPackageName() + "/" + R.raw.toushipuke;

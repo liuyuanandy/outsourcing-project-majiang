@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#f1f1f1"
+    android:background="#ffffff"
     >
     <RelativeLayout
         android:layout_width="match_parent"
@@ -15,10 +15,10 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:gravity="center"
-            android:text="@string/app_name"
+            android:text="计算机"
             android:textSize="22sp"
             android:textStyle="bold"
-            android:textColor="@color/color2ca50b"
+            android:textColor="#333333"
             ></TextView>
         <TextView
             android:id = "@+id/tv_return"
@@ -29,7 +29,7 @@
             android:text="&lt;返回"
             android:textSize="22sp"
             android:textStyle="bold"
-            android:textColor="@color/color2ca50b"
+            android:textColor="#333333"
             ></TextView>
     </RelativeLayout>
     <EditText
@@ -49,7 +49,7 @@
         android:layout_height="0px"
         android:layout_weight="3"
         android:orientation="vertical"
-        android:background="@drawable/shape_04"
+        android:background="@color/white"
         >
 
         <LinearLayout
@@ -84,7 +84,7 @@
                 android:text="C"
                 android:textSize="22sp"
                 android:textStyle="bold"
-                android:textColor="#fb772f"
+                android:textColor="#333333"
                 ></TextView>
             <View
                 android:layout_width="1dp"
@@ -141,7 +141,7 @@
                 android:text="7"
                 android:textSize="22sp"
                 android:textStyle="bold"
-                android:textColor="@color/color2ca50b"
+                android:textColor="#333333"
                 ></TextView>
             <View
                 android:layout_width="1dp"
@@ -158,7 +158,7 @@
                 android:text="8"
                 android:textSize="22sp"
                 android:textStyle="bold"
-                android:textColor="@color/color2ca50b"
+                android:textColor="#333333"
                 ></TextView>
             <View
                 android:layout_width="1dp"
@@ -175,7 +175,7 @@
                 android:text="9"
                 android:textSize="22sp"
                 android:textStyle="bold"
-                android:textColor="@color/color2ca50b"
+                android:textColor="#333333"
                 ></TextView>
             <View
                 android:layout_width="1dp"
@@ -215,7 +215,7 @@
                 android:text="4"
                 android:textSize="22sp"
                 android:textStyle="bold"
-                android:textColor="@color/color2ca50b"
+                android:textColor="#333333"
                 ></TextView>
             <View
                 android:layout_width="1dp"
@@ -232,7 +232,7 @@
                 android:text="5"
                 android:textSize="22sp"
                 android:textStyle="bold"
-                android:textColor="@color/color2ca50b"
+                android:textColor="#333333"
                 ></TextView>
             <View
                 android:layout_width="1dp"
@@ -249,7 +249,7 @@
                 android:text="6"
                 android:textSize="22sp"
                 android:textStyle="bold"
-                android:textColor="@color/color2ca50b"
+                android:textColor="#333333"
                 ></TextView>
             <View
                 android:layout_width="1dp"
@@ -289,7 +289,7 @@
                 android:text="1"
                 android:textSize="22sp"
                 android:textStyle="bold"
-                android:textColor="@color/color2ca50b"
+                android:textColor="#333333"
                 ></TextView>
             <View
                 android:layout_width="1dp"
@@ -306,7 +306,7 @@
                 android:text="2"
                 android:textSize="22sp"
                 android:textStyle="bold"
-                android:textColor="@color/color2ca50b"
+                android:textColor="#333333"
                 ></TextView>
             <View
                 android:layout_width="1dp"
@@ -323,7 +323,7 @@
                 android:text="3"
                 android:textSize="22sp"
                 android:textStyle="bold"
-                android:textColor="@color/color2ca50b"
+                android:textColor="#333333"
                 ></TextView>
             <View
                 android:layout_width="1dp"
@@ -379,7 +379,7 @@
                 android:text="0"
                 android:textSize="22sp"
                 android:textStyle="bold"
-                android:textColor="@color/color2ca50b"
+                android:textColor="#333333"
                 ></TextView>
             <View
                 android:layout_width="1dp"

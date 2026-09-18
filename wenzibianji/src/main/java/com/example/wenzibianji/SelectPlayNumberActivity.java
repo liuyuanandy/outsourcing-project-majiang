@@ -93,39 +93,17 @@ public class SelectPlayNumberActivity extends AppCompatActivity {
    }
    private ArrayList<PlayWay> getPlayWays(){
       ArrayList<PlayWay> playWaysData = new ArrayList<>();
-       playWaysData.add(new PlayWay(1,20,"20张牌玩法",false));
-       playWaysData.add(new PlayWay(2,32,"32张牌玩法",false));
-       playWaysData.add(new PlayWay(3,36,"36张牌玩法",false));
-       playWaysData.add(new PlayWay(4,40,"40张牌玩法",false));
-       playWaysData.add(new PlayWay(5,54,"54张牌玩法",false));
-       playWaysData.add(new PlayWay(6,72,"72张牌玩法",false));
-       playWaysData.add(new PlayWay(7,80,"80张牌玩法",false));
-       playWaysData.add(new PlayWay(8,84,"84张牌玩法",false));
-       playWaysData.add(new PlayWay(9,88,"88张牌玩法",false));
-       playWaysData.add(new PlayWay(10,92,"92张牌玩法",false));
-       playWaysData.add(new PlayWay(11,93,"93张牌玩法",false));
-       playWaysData.add(new PlayWay(12,96,"96张牌玩法",false));
-       playWaysData.add(new PlayWay(13,100,"100张牌玩法",false));
-       playWaysData.add(new PlayWay(14,102,"102张牌玩法",false));
-       playWaysData.add(new PlayWay(15,104,"104张牌玩法",false));
-       playWaysData.add(new PlayWay(16,108,"108张牌玩法",false));
-       playWaysData.add(new PlayWay(17,110,"110张牌玩法",false));
-       playWaysData.add(new PlayWay(18,112,"112张牌玩法",false));
-       playWaysData.add(new PlayWay(19,116,"116张牌玩法",false));
-       playWaysData.add(new PlayWay(20,120,"120张牌玩法",false));
-       playWaysData.add(new PlayWay(21,124,"124张牌玩法",false));
-       playWaysData.add(new PlayWay(22,126,"126张牌玩法",false));
-       playWaysData.add(new PlayWay(23,128,"128张牌玩法",false));
-       playWaysData.add(new PlayWay(24,132,"132张牌玩法",false));
-       playWaysData.add(new PlayWay(25,136,"136张牌玩法",false));
-       playWaysData.add(new PlayWay(26,137,"137张牌玩法",false));
-       playWaysData.add(new PlayWay(27,140,"140张牌玩法",false));
-       playWaysData.add(new PlayWay(28,142,"142张牌玩法",false));
-       playWaysData.add(new PlayWay(29,144,"144张牌玩法",false));
-       playWaysData.add(new PlayWay(30,148,"148张牌玩法",false));
-       playWaysData.add(new PlayWay(31,152,"152张牌玩法",false));
-       playWaysData.add(new PlayWay(32,160,"160张牌玩法",false));
-       return  playWaysData;
+      playWaysData.add(new PlayWay(1,72,"72张牌玩法",false));
+      playWaysData.add(new PlayWay(2,84,"84张牌玩法",false));
+      playWaysData.add(new PlayWay(3,108,"108张牌玩法",false));
+      playWaysData.add(new PlayWay(4,110,"110张牌玩法",false));
+      playWaysData.add(new PlayWay(5,112,"112张牌玩法",false));
+      playWaysData.add(new PlayWay(6,116,"116张牌玩法",false));
+      playWaysData.add(new PlayWay(7,120,"120张牌玩法",false));
+      playWaysData.add(new PlayWay(8,132,"132张牌玩法",false));
+      playWaysData.add(new PlayWay(9,136,"136张牌玩法",false));
+      playWaysData.add(new PlayWay(10,144,"144张牌玩法",false));
+      return  playWaysData;
    }
    public void onSave(){
       try {
@@ -193,5 +171,11 @@ public class SelectPlayNumberActivity extends AppCompatActivity {
    @Override
    public void onResume(){
       super.onResume();
+      String dahuContent =SharedPrefrenceUtil.getString(SelectPlayNumberActivity.this,"xuanZheZhangShuContent","选择张数");
+      tv_title.setText(dahuContent);
+
+      String str72ZhangPaiWanFa =SharedPrefrenceUtil.getString(SelectPlayNumberActivity.this,"72ZhangPaiWanFaContent","72张牌玩法");
+      playWays.get(0).setDesContent(str72ZhangPaiWanFa);
+      playNumAdapter.notifyDataSetChanged();
    }
 }

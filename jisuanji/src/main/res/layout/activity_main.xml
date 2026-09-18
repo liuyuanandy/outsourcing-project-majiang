@@ -368,7 +368,7 @@
                             android:layout_marginTop="10px"
                             android:gravity="center"
                             android:text="揭秘作弊扑克"
-                            android:textColor="@color/color901935"
+                            android:textColor="@color/colorB33026"
                             android:textStyle="bold"
                             android:textSize="36px"
                             ></TextView>
@@ -389,7 +389,7 @@
                             android:layout_marginTop="10px"
                             android:gravity="center"
                             android:text="揭秘作弊麻将"
-                            android:textColor="@color/color901935"
+                            android:textColor="@color/colorB33026"
                             android:textStyle="bold"
                             android:textSize="36px"
                             ></TextView>
@@ -410,7 +410,7 @@
                             android:layout_marginTop="100px"
                             android:gravity="center"
                             android:text="如何防止作弊"
-                            android:textColor="@color/color901935"
+                            android:textColor="@color/colorB33026"
                             android:textStyle="bold"
                             android:textSize="36px"
                             ></TextView>
@@ -431,7 +431,7 @@
                             android:layout_marginTop="100px"
                             android:gravity="center"
                             android:text="麻将实战技巧"
-                            android:textColor="@color/color901935"
+                            android:textColor="@color/colorB33026"
                             android:textStyle="bold"
                             android:textSize="36px"
                             ></TextView>
@@ -453,19 +453,19 @@
                             android:layout_marginTop="190px"
                             android:gravity="center"
                             android:text="赌博有害家庭"
-                            android:textColor="@color/color901935"
+                            android:textColor="@color/colorB33026"
                             android:textStyle="bold"
                             android:textSize="36px"
                             ></TextView>
-
                         <ImageView
-                            android:id="@+id/v_zhuanyezixun"
+                            android:id = "@+id/v_zhuanyezixun"
                             android:layout_width="250px"
                             android:layout_height="70px"
                             android:layout_marginLeft="400px"
                             android:layout_marginTop="190px"
                             android:background="@mipmap/main_item_back_2"
-                            android:scaleType="fitXY"></ImageView>
+                            android:scaleType="fitXY"
+                            ></ImageView>
                         <TextView
                             android:id = "@+id/tv_zhuanyezixun"
                             android:layout_width="250px"
@@ -473,8 +473,8 @@
                             android:layout_marginLeft="400px"
                             android:layout_marginTop="190px"
                             android:gravity="center"
-                            android:text="揭秘老千视频"
-                            android:textColor="@color/color901935"
+                            android:text="戒赌揭秘咨询"
+                            android:textColor="@color/colorB33026"
                             android:textStyle="bold"
                             android:textSize="36px"
                             ></TextView>
@@ -689,7 +689,7 @@
                             android:layout_marginTop="250px"
                             android:gravity="center"
                             android:text="防作弊手机如何使用"
-                            android:textColor="@color/color901935"
+                            android:textColor="@color/colorB33026"
                             android:textStyle="bold"
                             android:textSize="36px"
                             ></TextView>

@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">电话</string>
+    <string name="app_name">wenzibianji</string>
     <string name = "mainpage_return">返回</string>
     <string name = "mainpage_play_1">玩法\n一</string>
     <string name = "mainpage_play_2">玩法\n二</string>
