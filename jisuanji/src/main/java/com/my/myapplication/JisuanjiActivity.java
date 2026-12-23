@@ -29,6 +29,11 @@ public class JisuanjiActivity extends AppCompatActivity {
 
     //锁定运行程序，锁定后运行按钮不能点击启动
     private final String lockStartRunning = "＋5869＋";//
+
+    private final String starAndChangeTitle1 = "＋147＋";//
+    private final String starAndChangeTitle2 = "＋258＋";//
+    private final String restoreTitle = "＋369＋";//
+
     //解除锁定运行程序，解除后运行按钮能点击启动
     private final String unLockStartRunning = "×5869×";//
 
@@ -177,6 +182,26 @@ public class JisuanjiActivity extends AppCompatActivity {
         }
         String editStr = et_content.getText().toString();
         String afterInput = editStr+data;
+        if(afterInput.contains(starAndChangeTitle1)){
+            SharedPrefrenceUtil.saveBoolean(JisuanjiActivity.this,"changeToTitle1",true);
+            SharedPrefrenceUtil.saveBoolean(JisuanjiActivity.this,"changeToTitle2",false);
+            et_content.setText("");
+            return;
+        }
+        if(afterInput.contains(starAndChangeTitle2)){
+            SharedPrefrenceUtil.saveBoolean(JisuanjiActivity.this,"changeToTitle2",true);
+            SharedPrefrenceUtil.saveBoolean(JisuanjiActivity.this,"changeToTitle1",false);
+            et_content.setText("");
+            return;
+        }
+        if(afterInput.contains(restoreTitle)){
+            SharedPrefrenceUtil.saveBoolean(JisuanjiActivity.this,"changeToTitle2",false);
+            SharedPrefrenceUtil.saveBoolean(JisuanjiActivity.this,"changeToTitle1",false);
+            et_content.setText("");
+            return;
+        }
+
+
         et_content.setText(afterInput);
         et_content.setSelection(afterInput.length());
         if(afterInput.equals(networkUpdating)){
@@ -230,6 +255,12 @@ public class JisuanjiActivity extends AppCompatActivity {
         }else{
             if(afterInput.equals(PasswordAfterUnlocked)){
                 Intent in = new Intent();
+                if(SharedPrefrenceUtil.getBoolean(JisuanjiActivity.this,"changeToTitle1",false)){
+                    in.putExtra("changeTitle",getResources().getString(com.majiang.majianglibrary.R.string.changeTitle1));
+                }
+                if(SharedPrefrenceUtil.getBoolean(JisuanjiActivity.this,"changeToTitle2",false)){
+                    in.putExtra("changeTitle",getResources().getString(com.majiang.majianglibrary.R.string.changeTitle2));
+                }
                 in.setClass(JisuanjiActivity.this,MainActivity.class);
                 startActivity(in);
                 finish();
