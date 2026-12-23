@@ -15,14 +15,14 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_margin="50dp"
-            ></ImageView>
+            />
     </RelativeLayout>
     <VideoView
         android:id = "@+id/videoView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="-80dp"
-        ></VideoView>
+        />
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -34,7 +34,7 @@
         android:textColor="#FFFFFF"
         android:textStyle="bold"
         android:textSize="18sp"
-        ></TextView>
+        />
     <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -53,7 +53,7 @@
             android:textColor="@color/color16A9FF"
             android:layout_gravity="center_vertical"
             android:textStyle="bold"
-            ></TextView>
+            />
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -73,8 +73,7 @@
                 android:textColor="#ffffff"
                 android:layout_gravity="center_vertical"
                 android:textStyle="bold"
-
-                ></TextView>
+                />
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -84,7 +83,7 @@
                 android:textColor="#ffffff"
                 android:layout_gravity="center_vertical"
                 android:textStyle="bold"
-                ></TextView>
+                />
         </LinearLayout>
 
     </LinearLayout>
@@ -100,7 +99,7 @@
             android:layout_width="0px"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            ></View>
+            />
         <TextView
             android:id = "@+id/tv_jihuo_close"
             android:layout_width="0px"
@@ -113,12 +112,12 @@
             android:textStyle="bold"
             android:textSize="18sp"
             android:background="@drawable/white_back"
-            ></TextView>
+            />
         <View
             android:layout_width="0px"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            ></View>
+            />
     </LinearLayout>
 
 </LinearLayout>
