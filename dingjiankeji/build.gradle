@@ -53,9 +53,6 @@ android {
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
 //            /*Gradle3.3 以上的方法*/
             applicationVariants.all { variant ->
-                if (variant.buildType.name != "debug") {
-                    variant.getPackageApplicationProvider().get().outputDirectory = new File(project.rootDir.absolutePath + "/dingjiankeji/output/")
-                }
                 variant.outputs.each { output ->
                     // 名称+当前版本号
                     def fileName = "顶尖科技_${defaultConfig.versionName}"

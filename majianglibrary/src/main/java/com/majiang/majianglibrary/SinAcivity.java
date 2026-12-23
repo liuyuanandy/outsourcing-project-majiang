@@ -80,18 +80,17 @@ public class SinAcivity extends AppCompatActivity {
             tv_phone.setEnabled(false);
             tv_phone.setText(usePeoplePhoneNumber);
         }
-        setText1();
+        if(SharedPrefrenceUtil.getBoolean(this,"is6699",false)){
+            ((LinearLayout)findViewById(R.id.ll_text_old)).setVisibility(View.INVISIBLE);
+            ((TextView)findViewById(R.id.tv_textr_new)).setVisibility(View.VISIBLE);
+        }else{
+            ((LinearLayout)findViewById(R.id.ll_text_old)).setVisibility(View.VISIBLE);
+            ((TextView)findViewById(R.id.tv_textr_new)).setVisibility(View.INVISIBLE);
+        }
+
     }
 
-    private void setText1(){
-       TextView tv_text1 = findViewById(R.id.tv_text1);
-        SpannableString sp = new SpannableString(getResources().getString(R.string.yontuchengnuo));
-        ForegroundColorSpan span = new ForegroundColorSpan(getResources().getColor(R.color.colorB33026));
-        sp.setSpan(span,34,69, Spanned.SPAN_EXCLUSIVE_INCLUSIVE);
-        ForegroundColorSpan span2 = new ForegroundColorSpan(getResources().getColor(R.color.colorB33026));
-        sp.setSpan(span2,125,153, Spanned.SPAN_EXCLUSIVE_INCLUSIVE);
-        tv_text1.setText(sp);
-    }
+
     @Override
     public void onResume(){
         super.onResume();

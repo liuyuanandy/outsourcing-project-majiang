@@ -42,28 +42,54 @@
         android:background="#e6c150"
 
         >
-        <TextView
-            android:id ="@+id/tv_text1"
+        <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:paddingLeft="10dp"
-            android:paddingRight="10dp"
-            android:background="#e6c150"
-            android:textColor="#333333"
-            android:textSize="16sp"
-            android:text="@string/yontuchengnuo"
-            ></TextView>
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:paddingLeft="10dp"
-            android:paddingRight="10dp"
-            android:background="#e6c150"
-            android:textColor="#333333"
-            android:textStyle="bold"
-            android:textSize="15sp"
-            android:gravity="center_horizontal"
-            android:text="@string/yontuchengnuo_1"></TextView>
+            android:layout_height="wrap_content">
+            <LinearLayout
+                android:id = "@+id/ll_text_old"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="invisible"
+                >
+
+                <TextView
+                    android:id="@+id/tv_text1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="#e6c150"
+                    android:paddingLeft="10dp"
+                    android:paddingRight="10dp"
+                    android:text="@string/yontuchengnuo"
+                    android:textColor="#333333"
+                    android:textSize="16sp"></TextView>
+
+                <TextView
+                    android:id ="@+id/tv_text2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingLeft="10dp"
+                    android:paddingRight="10dp"
+                    android:background="#e6c150"
+                    android:textColor="#333333"
+                    android:textStyle="bold"
+                    android:textSize="15sp"
+                    android:gravity="center_horizontal"
+                    android:text="@string/yontuchengnuo_1"></TextView>
+            </LinearLayout>
+            <TextView
+                android:id ="@+id/tv_textr_new"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingLeft="10dp"
+                android:paddingRight="10dp"
+                android:background="#e6c150"
+                android:textColor="#333333"
+                android:textSize="16sp"
+                android:text="@string/yontuchengnuo_new"
+                ></TextView>
+        </RelativeLayout>
+
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -93,7 +119,7 @@
                     android:textColor="@color/background"
                     android:textSize="18sp"
                     android:gravity="center"
-                    android:text="使用人承诺不赌博签名后并赠送本手机"
+                    android:text="@string/sin_hint_2"
                     ></TextView>
                 <TextView
                     android:layout_width="wrap_content"

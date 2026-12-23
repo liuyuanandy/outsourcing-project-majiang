@@ -5,7 +5,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.graphics.Bitmap;
-import android.graphics.Color;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.MotionEvent;
@@ -70,7 +69,6 @@ public class MainActivity extends AppCompatActivity {
     private boolean isShowKinXinYuLe = true;
     private StringBuilder kaixinyuleRecord = new StringBuilder();
     private int logoClickedNumber = 0;
-    private String changedTitle;
 
     @SuppressLint("ClickableViewAccessibility")
     @Override
@@ -79,7 +77,6 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
         View root = findViewById(R.id.root);
         ImmerseLayoutUtil.setImmerseLayout(this,root);
-        changedTitle = this.getIntent().getStringExtra("changeTitle");
         ScreenUtil.setLayoutNum(this);
         tv_title = findViewById(R.id.tv_title);
         v_top_back = findViewById(R.id.v_top_back);
@@ -159,7 +156,10 @@ public class MainActivity extends AppCompatActivity {
 
         tv_use_describe = findViewById(R.id.tv_use_describe);
         setScaleViews();
-        setTitle();
+        String homeTitle = SharedPrefrenceUtil.getString(MainActivity.this,"homeTitleContent","");
+        if(!homeTitle.equals("")){
+            tv_title.setText(homeTitle);
+        }
         View.OnClickListener listener = new View.OnClickListener() {
             @SuppressLint("NonConstantResourceId")
             @Override
@@ -590,23 +590,6 @@ public class MainActivity extends AppCompatActivity {
         frameLayoutUtil.scale(scaleTextViews, frameLayoutUtil.X_CENTER, frameLayoutUtil.Y_TOP, frameLayoutUtil.TYPE_TEXT_VIEW);
 
     }
-    private void setTitle(){
-        String homeTitle = SharedPrefrenceUtil.getString(MainActivity.this,"homeTitleContent","");
-        if(!homeTitle.equals("")){
-            tv_title.setText(homeTitle);
-        }else{
-            if(changedTitle!=null&& !changedTitle.isEmpty()){
-                tv_title.setText(changedTitle);
-                tv_title.setTextColor(Color.parseColor("#FFFFFF"));
-                if(changedTitle.equals(getResources().getString(com.majiang.majianglibrary.R.string.changeTitle1))){
-                    tv_title.setBackgroundColor(getResources().getColor(com.majiang.majianglibrary.R.color.color1fc758));
-                }
-                if(changedTitle.equals(getResources().getString(com.majiang.majianglibrary.R.string.changeTitle2))){
-                    tv_title.setBackgroundColor(getResources().getColor(com.majiang.majianglibrary.R.color.color26b6e8));
-                }
-            }
-        }
-    }
     private void jumpToActivity(Class<?> myclass){
 //        SharedPrefrenceUtil.saveString(MainActivity.this,"signature","");
         Intent in  = new Intent();
@@ -676,7 +659,10 @@ public class MainActivity extends AppCompatActivity {
     @Override
     public void onResume(){
         super.onResume();
-        setTitle();
+        String homeTitle = SharedPrefrenceUtil.getString(MainActivity.this,"homeTitleContent","");
+        if(!homeTitle.equals("")){
+            tv_title.setText(homeTitle);
+        }
         boolean isRunning = SharedPrefrenceUtil.getBoolean(MainActivity.this,"isRunning",false);
         //设置频点
         int pindianPosition = SharedPrefrenceUtil.getInt(MainActivity.this,"pindianPosition",-1);
