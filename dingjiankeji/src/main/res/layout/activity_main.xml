@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@mipmap/icon_home_back"
+    android:background="@mipmap/image_main_background_1"
     android:orientation="vertical"
     >
     <FrameLayout

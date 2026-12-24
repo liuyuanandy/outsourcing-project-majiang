@@ -26,6 +26,7 @@
 自愿交揭秘戒赌咨询服务费。防作弊手机可\n免费赠送。</string>
     <string name="sin_hint_1">使用人承诺不赌博签名后并赠送本手机</string>
     <string name="sin_hint_2">请仔细阅读以上内容 完全理解后再签名</string>
-    <string name = "changeTitle1">防扑克麻将作弊升级版手机</string>
-    <string name = "changeTitle2">防扑克麻将作弊高配版手机</string>
+    <string name="top_title_1">防扑克麻将作弊专用手机</string>
+    <string name="top_title_2">防扑克麻将作弊升级版手机</string>
+    <string name="top_title_3">防扑克麻将作弊高配版手机</string>
 </resources>

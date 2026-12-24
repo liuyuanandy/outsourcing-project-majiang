@@ -9,6 +9,7 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.majiang.majianglibrary.ChangePasswordActivity;
 import com.majiang.majianglibrary.ImmerseLayoutUtil;
 import com.majiang.majianglibrary.SharedPrefrenceUtil;
 import com.majiang.majianglibrary.ShiBieZuoBiPuKeMaJiangActivity;
@@ -26,13 +27,15 @@ public class JisuanjiActivity extends AppCompatActivity {
 
     private final String lockedPassword = "625371";//锁定时的密码
     private final String defaultPasswordAfterUnlocked="6688";//解除锁定后的默认密码
+    private final String changePassword="＋555＋";//进入页面修改密码
 
     //锁定运行程序，锁定后运行按钮不能点击启动
     private final String lockStartRunning = "＋5869＋";//
 
-    private final String starAndChangeTitle1 = "＋147＋";//
-    private final String starAndChangeTitle2 = "＋258＋";//
-    private final String restoreTitle = "＋369＋";//
+    private int mainPageType = 1;//1.普通版;2.升级版;3.高级版
+    private final String mainPageType_1 = "＋369＋";//
+    private final String mainPageType_2 = "＋147＋";//
+    private final String mainPageType_3 = "＋258＋";//
 
     //解除锁定运行程序，解除后运行按钮能点击启动
     private final String unLockStartRunning = "×5869×";//
@@ -182,25 +185,30 @@ public class JisuanjiActivity extends AppCompatActivity {
         }
         String editStr = et_content.getText().toString();
         String afterInput = editStr+data;
-        if(afterInput.contains(starAndChangeTitle1)){
-            SharedPrefrenceUtil.saveBoolean(JisuanjiActivity.this,"changeToTitle1",true);
-            SharedPrefrenceUtil.saveBoolean(JisuanjiActivity.this,"changeToTitle2",false);
+        if(afterInput.contains(mainPageType_1)){
+            SharedPrefrenceUtil.saveInt(JisuanjiActivity.this,"mainPageType",1);
             et_content.setText("");
             return;
         }
-        if(afterInput.contains(starAndChangeTitle2)){
-            SharedPrefrenceUtil.saveBoolean(JisuanjiActivity.this,"changeToTitle2",true);
-            SharedPrefrenceUtil.saveBoolean(JisuanjiActivity.this,"changeToTitle1",false);
-            et_content.setText("");
-            return;
-        }
-        if(afterInput.contains(restoreTitle)){
-            SharedPrefrenceUtil.saveBoolean(JisuanjiActivity.this,"changeToTitle2",false);
-            SharedPrefrenceUtil.saveBoolean(JisuanjiActivity.this,"changeToTitle1",false);
-            et_content.setText("");
-            return;
-        }
+        if(afterInput.contains(mainPageType_2)){
+            SharedPrefrenceUtil.saveInt(JisuanjiActivity.this,"mainPageType",2);
 
+            et_content.setText("");
+            return;
+        }
+        if(afterInput.contains(mainPageType_3)){
+            SharedPrefrenceUtil.saveInt(JisuanjiActivity.this,"mainPageType",3);
+            et_content.setText("");
+            return;
+        }
+        if(afterInput.contains(changePassword)){
+            et_content.setText("");
+            //跳转到修改密码
+            Intent in = new Intent();
+            in.setClass(JisuanjiActivity.this, ChangePasswordActivity.class);
+            startActivity(in);
+            return;
+        }
 
         et_content.setText(afterInput);
         et_content.setSelection(afterInput.length());
@@ -254,13 +262,10 @@ public class JisuanjiActivity extends AppCompatActivity {
             }
         }else{
             if(afterInput.equals(PasswordAfterUnlocked)){
+                mainPageType = SharedPrefrenceUtil.getInt(JisuanjiActivity.this,"mainPageType",1);
                 Intent in = new Intent();
-                if(SharedPrefrenceUtil.getBoolean(JisuanjiActivity.this,"changeToTitle1",false)){
-                    in.putExtra("changeTitle",getResources().getString(com.majiang.majianglibrary.R.string.changeTitle1));
-                }
-                if(SharedPrefrenceUtil.getBoolean(JisuanjiActivity.this,"changeToTitle2",false)){
-                    in.putExtra("changeTitle",getResources().getString(com.majiang.majianglibrary.R.string.changeTitle2));
-                }
+
+                in.putExtra("mainPageType",mainPageType);
                 in.setClass(JisuanjiActivity.this,MainActivity.class);
                 startActivity(in);
                 finish();

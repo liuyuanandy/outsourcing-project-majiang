@@ -4,7 +4,6 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import android.annotation.SuppressLint;
 import android.content.Intent;
-import android.graphics.Bitmap;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.MotionEvent;
@@ -17,18 +16,13 @@ import android.widget.TextView;
 import com.majiang.majianglibrary.DaseSettingActivity;
 import com.majiang.majianglibrary.ImmerseLayoutUtil;
 import com.majiang.majianglibrary.JiHuoChengXuActivity;
-import com.majiang.majianglibrary.JiShuZiXunActivity;
 import com.majiang.majianglibrary.JinDuXuanChuanActivity;
 import com.majiang.majianglibrary.LocationSettingActivity;
-import com.majiang.majianglibrary.MianFieiShengjiActivity;
 import com.majiang.majianglibrary.PasswordInputActivity;
 import com.majiang.majianglibrary.PlaySettingActivity;
 import com.majiang.majianglibrary.QianshuJieMiActivity;
-import com.majiang.majianglibrary.SelectPlayNumberActivity;
-import com.majiang.majianglibrary.SetTypeActivity;
 import com.majiang.majianglibrary.SharedPrefrenceUtil;
 import com.majiang.majianglibrary.ShiBieZuoBiPuKeMaJiangActivity;
-import com.majiang.majianglibrary.ShiYongXuZhiActivity;
 import com.majiang.majianglibrary.ShiZhanJiShuActivity;
 import com.majiang.majianglibrary.ShouJiDeShiyongShuoMingActivity;
 import com.majiang.majianglibrary.SinAcivity;
@@ -38,12 +32,14 @@ import com.majiang.majianglibrary.dialog.NetWorkUpdateDialog;
 import com.majiang.majianglibrary.scale.FrameLayoutUtil;
 import com.majiang.majianglibrary.scale.Layout;
 import com.majiang.majianglibrary.scale.ScreenUtil;
+import com.majiang.majianglibrary.util.FlashlightHelper;
 import com.my.jisuanji.R;
 
 import java.util.ArrayList;
 
 public class MainActivity extends AppCompatActivity {
 
+    private LinearLayout root;
     private TextView tv_pindian_1,tv_pindian_2,tv_pindian_3,tv_pindian_4;
     private View v_pindian_1,v_pindian_2,v_pindian_3,v_pindian_4;
 
@@ -59,7 +55,10 @@ public class MainActivity extends AppCompatActivity {
 
     private ImageView v_hint_1,v_hint_2,v_qianshu_pojie,v_skill,v_jinduxuanchuan,v_zhuanyezixun;
     private TextView tv_hint_1,tv_hint_2,tv_qianshu_pojie,tv_skill,tv_jinduxuanchuan,tv_zhuanyezixun,tv_shibie_puke,tv_shibie_majiang;
-
+    //检测
+    private View v_jiance_back;
+    private ImageView v_jiance_1,v_jiance_2;
+    private TextView tv_jiance_1,tv_jiance_2;
     private ImageView iv_pindian_1,iv_pindian_2,iv_pindian_3,iv_pindian_4;
     private ArrayList<View> scaleViews = new ArrayList<>();
     private ArrayList<View> scaleTextViews = new ArrayList<>();
@@ -68,15 +67,18 @@ public class MainActivity extends AppCompatActivity {
     private boolean isHint1Selected,isHint2Selected;
     private boolean isShowKinXinYuLe = true;
     private StringBuilder kaixinyuleRecord = new StringBuilder();
+    FlashlightHelper flashlightHelper;
     private int logoClickedNumber = 0;
-
+    private int defaultBackGround = 1;
+    private boolean isFlashlightTurnOn = false;
     @SuppressLint("ClickableViewAccessibility")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        View root = findViewById(R.id.root);
+        root = findViewById(R.id.root);
         ImmerseLayoutUtil.setImmerseLayout(this,root);
+        flashlightHelper = new FlashlightHelper(this);
         ScreenUtil.setLayoutNum(this);
         tv_title = findViewById(R.id.tv_title);
         v_top_back = findViewById(R.id.v_top_back);
@@ -154,12 +156,18 @@ public class MainActivity extends AppCompatActivity {
         tv_jiancexiaoguo_hint_3 = findViewById(R.id.tv_jiancexiaoguo_hint_3);
         tv_jiancexiaoguo_hint_4 = findViewById(R.id.tv_jiancexiaoguo_hint_4);
 
+        //检测
+        v_jiance_back = findViewById(R.id.v_jiance_back);
+        v_jiance_1 = findViewById(R.id.v_jiance_1);
+        v_jiance_2 = findViewById(R.id.v_jiance_2);
+        tv_jiance_1 = findViewById(R.id.tv_jiance_1);
+        tv_jiance_2 = findViewById(R.id.tv_jiance_2);
+
         tv_use_describe = findViewById(R.id.tv_use_describe);
         setScaleViews();
-        String homeTitle = SharedPrefrenceUtil.getString(MainActivity.this,"homeTitleContent","");
-        if(!homeTitle.equals("")){
-            tv_title.setText(homeTitle);
-        }
+        int mainPageType = SharedPrefrenceUtil.getInt(MainActivity.this,"mainPageType",1);
+        setUseMainPageType(mainPageType);
+
         View.OnClickListener listener = new View.OnClickListener() {
             @SuppressLint("NonConstantResourceId")
             @Override
@@ -225,13 +233,13 @@ public class MainActivity extends AppCompatActivity {
                         if(isLockSetting){
                             if(isRunning){
                                 SharedPrefrenceUtil.saveBoolean(MainActivity.this,"isRunning",false);
-                                iv_run_program.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.mipmap.icon_home_le_un));
+                                iv_run_program.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.mipmap.icon_home_le_un_1));
                                 resetLocation();
                             }else{
 
                                 SharedPrefrenceUtil.saveBoolean(MainActivity.this,"isRunning",true);
                                 addRunedNumber();
-                                iv_run_program.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.mipmap.icon_home_le_run));
+                                iv_run_program.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.mipmap.icon_home_le_run_1));
                             }
                         }else{
                             if(isRunning){
@@ -310,6 +318,23 @@ public class MainActivity extends AppCompatActivity {
                         }
                         SharedPrefrenceUtil.saveBoolean(MainActivity.this,"isHint2Selected",isHint2Selected);
                         break;
+                    case R.id.v_jiance_1:
+                        if(isFlashlightTurnOn){
+                            isFlashlightTurnOn = false;
+                        }else{
+                            isFlashlightTurnOn = true;
+                        }
+                        if(isFlashlightTurnOn) {
+                            flashlightHelper.turnOn();
+                        }else{
+                            flashlightHelper.turnOff();
+                        }
+                        break;
+                    case R.id.v_jiance_2:
+                        Intent intent = new Intent();
+                        intent.setAction("android.media.action.STILL_IMAGE_CAMERA");
+                        startActivity(intent);
+                        break;
                 }
             }
         };
@@ -339,6 +364,9 @@ public class MainActivity extends AppCompatActivity {
         tv_use_describe.setOnClickListener(listener);
         v_hint_1.setOnClickListener(listener);
         v_hint_2.setOnClickListener(listener);
+        v_jiance_1.setOnClickListener(listener);
+        v_jiance_2.setOnClickListener(listener);
+
 
         iv_logo.setOnTouchListener(new View.OnTouchListener() {
             private long touchDownTime=0;
@@ -359,14 +387,14 @@ public class MainActivity extends AppCompatActivity {
                                     kaixinyuleRecord.setLength(0);
                                     logoClickedNumber = 0;
                                     isShowKinXinYuLe = false;
-                                    iv_plays.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.drawable.selector_plays));
-                                    iv_dase.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.drawable.selector_dase));
-                                    iv_location_setting.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.drawable.selector_location_setting));
+                                    iv_plays.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.drawable.selector_plays_1));
+                                    iv_dase.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.drawable.selector_dase_1));
+                                    iv_location_setting.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.drawable.selector_location_setting_1));
                                     boolean isRunning = SharedPrefrenceUtil.getBoolean(MainActivity.this,"isRunning",false);
                                     if(isRunning){
                                         iv_run_program.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.drawable.selector_run_program_houtai));
                                     }else{
-                                        iv_run_program.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.drawable.selector_run_program));
+                                        iv_run_program.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.drawable.selector_run_program_1));
                                     }
                                 }
                             }
@@ -556,6 +584,11 @@ public class MainActivity extends AppCompatActivity {
         scaleViews.add(v_line_5);
         scaleViews.add(v_line_6);
 
+        scaleViews.add(v_jiance_back);
+        scaleViews.add(v_jiance_1);
+        scaleViews.add(v_jiance_2);
+
+
         scaleTextViews.add(tv_title);
         scaleTextViews.add(tv_pindian_1);
         scaleTextViews.add(tv_pindian_2);
@@ -585,11 +618,86 @@ public class MainActivity extends AppCompatActivity {
         scaleTextViews.add(tv_jiancexiaoguo_hint_4);
 
         scaleTextViews.add(tv_use_describe);
-
+        scaleTextViews.add(tv_jiance_1);
+        scaleTextViews.add(tv_jiance_2);
         frameLayoutUtil.scale(scaleViews, frameLayoutUtil.X_CENTER, frameLayoutUtil.Y_TOP);
         frameLayoutUtil.scale(scaleTextViews, frameLayoutUtil.X_CENTER, frameLayoutUtil.Y_TOP, frameLayoutUtil.TYPE_TEXT_VIEW);
 
     }
+    private void setUseMainPageType(int mainPageType){
+        setUseMainPageTopTitle(mainPageType);
+        setUseMainPageMaJiangZhuoPan(mainPageType);
+        setUseMainPageBackground(mainPageType);
+        setUseMainPageButton(mainPageType);
+    }
+    private void setUseMainPageTopTitle(int mainPageType){
+        String topTitle ="";
+        switch (mainPageType){
+            case 1:
+                topTitle = getResources().getString(com.majiang.majianglibrary.R.string.top_title_1);
+                break;
+            case 2:
+                topTitle = getResources().getString(com.majiang.majianglibrary.R.string.top_title_2);
+                break;
+            case 3:
+                topTitle = getResources().getString(com.majiang.majianglibrary.R.string.top_title_3);
+                break;
+            default:
+                topTitle = getResources().getString(com.majiang.majianglibrary.R.string.top_title_1);
+        }
+        tv_title.setText(topTitle);
+    }
+    private void setUseMainPageMaJiangZhuoPan(int mainPageType){
+        switch (mainPageType){
+            case 1:
+                iv_logo.setImageResource(com.majiang.majianglibrary.R.mipmap.ma_jiang_zhuo_pan_1);
+                break;
+            case 2:
+                iv_logo.setImageResource(com.majiang.majianglibrary.R.mipmap.ma_jiang_zhuo_pan_2);                break;
+            case 3:
+                iv_logo.setImageResource(com.majiang.majianglibrary.R.mipmap.ma_jiang_zhuo_pan_3);                break;
+            default:
+                iv_logo.setImageResource(com.majiang.majianglibrary.R.mipmap.ma_jiang_zhuo_pan_1);
+
+        }
+    }
+    private void setUseMainPageBackground(int mainPageType){
+        switch (mainPageType){
+            case 1:
+                root.setBackgroundResource(com.majiang.majianglibrary.R.mipmap.image_main_background_1);
+                break;
+            case 2:
+                root.setBackgroundResource(com.majiang.majianglibrary.R.mipmap.default_background_001);
+            case 3:
+                root.setBackgroundResource(com.majiang.majianglibrary.R.mipmap.default_background_001);
+            default:
+                root.setBackgroundResource(com.majiang.majianglibrary.R.mipmap.image_main_background_1);
+        }
+        if(mainPageType==2||mainPageType==3){
+            root.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    defaultBackGround = defaultBackGround+1;
+                    int position = defaultBackGround%3;
+                    switch (position){
+                        case 0:
+                            root.setBackgroundResource(com.majiang.majianglibrary.R.mipmap.default_background_003);
+                            break;
+                        case 1:
+                            root.setBackgroundResource(com.majiang.majianglibrary.R.mipmap.default_background_001);
+                            break;
+                        case 2:
+                            root.setBackgroundResource(com.majiang.majianglibrary.R.mipmap.default_background_002);
+                            break;
+                    }
+                }
+            });
+        }
+    }
+    private void setUseMainPageButton(int mainPageType){
+
+    }
+
     private void jumpToActivity(Class<?> myclass){
 //        SharedPrefrenceUtil.saveString(MainActivity.this,"signature","");
         Intent in  = new Intent();
@@ -670,35 +778,35 @@ public class MainActivity extends AppCompatActivity {
         //设置是否锁定了设置
         boolean isLockSettingg= SharedPrefrenceUtil.getBoolean(MainActivity.this,"lockSettings",false);
         if(isLockSettingg){//已锁定设置
-            iv_plays.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.mipmap.icon_home_kai));
-            iv_dase.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.mipmap.icon_home_xin));
-            iv_location_setting.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.mipmap.icon_home_yu));
+            iv_plays.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.mipmap.icon_home_kai_1));
+            iv_dase.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.mipmap.icon_home_xin_1));
+            iv_location_setting.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.mipmap.icon_home_yu_1));
             iv_plays.setEnabled(false);
             iv_dase.setEnabled(false);
             iv_location_setting.setEnabled(false);
             if(isRunning){
-                iv_run_program.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.mipmap.icon_home_le_run));
+                iv_run_program.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.mipmap.icon_home_le_run_1));
             }else{
-                iv_run_program.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.mipmap.icon_home_le_un));
+                iv_run_program.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.mipmap.icon_home_le_un_1));
             }
         }else{
             if(isShowKinXinYuLe){
-                iv_plays.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.mipmap.icon_home_kai));
-                iv_dase.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.mipmap.icon_home_xin));
-                iv_location_setting.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.mipmap.icon_home_yu));
+                iv_plays.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.mipmap.icon_home_kai_1));
+                iv_dase.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.mipmap.icon_home_xin_1));
+                iv_location_setting.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.mipmap.icon_home_yu_1));
                 if(isRunning){
-                    iv_run_program.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.mipmap.icon_home_le_run));
+                    iv_run_program.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.mipmap.icon_home_le_run_1));
                 }else{
-                    iv_run_program.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.mipmap.icon_home_le_un));
+                    iv_run_program.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.mipmap.icon_home_le_un_1));
                 }
             }else{
-                iv_plays.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.drawable.selector_plays));
-                iv_dase.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.drawable.selector_dase));
-                iv_location_setting.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.drawable.selector_location_setting));
+                iv_plays.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.drawable.selector_plays_1));
+                iv_dase.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.drawable.selector_dase_1));
+                iv_location_setting.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.drawable.selector_location_setting_1));
                 if(isRunning){
                     iv_run_program.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.drawable.selector_run_program_houtai));
                 }else{
-                    iv_run_program.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.drawable.selector_run_program));
+                    iv_run_program.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.drawable.selector_run_program_1));
                 }
             }
         }
