@@ -48,10 +48,6 @@ public class PasswordInputActivity extends AppCompatActivity {
                 } else if (id == R.id.iv_return) {
                     PasswordInputActivity.this.finish();
                 }
-//                else if (id == R.id.tv_jihuo_mode) {
-//                    jiHuo();
-//                }
-
             }
         };
 //        tv_title.setOnClickListener(listener);

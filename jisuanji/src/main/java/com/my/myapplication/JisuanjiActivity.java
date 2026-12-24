@@ -50,6 +50,7 @@ public class JisuanjiActivity extends AppCompatActivity {
     //重置启动程序次数
     private final String unlockRun = "－2565－";//
     private final String is6699  = "6699";
+    private final String unLockPasswordInvalid = "6636";//授权页锁定后，20分钟后解锁密码失效
     private StringBuffer jisuanjiButtonLockedInput = new StringBuffer();//锁定状态时已输入的内容
 
     private TwoButtonDialogFragment twoButtonDialogFragment;
@@ -183,6 +184,7 @@ public class JisuanjiActivity extends AppCompatActivity {
         if(PasswordAfterUnlocked.equals("3691")){
             return;
         }
+
         String editStr = et_content.getText().toString();
         String afterInput = editStr+data;
         if(afterInput.contains(mainPageType_1)){
@@ -229,10 +231,17 @@ public class JisuanjiActivity extends AppCompatActivity {
         if(afterInput.equals(unlockRun)){
             SharedPrefrenceUtil.saveInt(this,"currentRundedNumber",0);//程序已经运行的次数
             et_content.setText("");
+            return;
         }
         if(afterInput.equals(is6699)){
             SharedPrefrenceUtil.saveBoolean(this,"is6699",true);//程序已经运行的次数
             et_content.setText("");
+            return;
+        }
+        if(afterInput.equals(unLockPasswordInvalid)){
+            SharedPrefrenceUtil.saveBoolean(this,"isUnlockedPasswordInvalidAfterLoked",true);
+            et_content.setText("");
+            return;
         }
         //判断是否启动刷新数据弹窗
         if(afterInput.equals(lockStartRunning)){
@@ -252,7 +261,8 @@ public class JisuanjiActivity extends AppCompatActivity {
             SharedPrefrenceUtil.saveString(JisuanjiActivity.this,"signature1","");
             SharedPrefrenceUtil.saveString(JisuanjiActivity.this,"UsePeoplePhoneNumber","");
             SharedPrefrenceUtil.saveString(JisuanjiActivity.this,"signature_majiangpuke","");
-
+            et_content.setText("");
+            return;
         }
 
         boolean isLock = SharedPrefrenceUtil.getBoolean(JisuanjiActivity.this,"isLocck",true);
@@ -262,6 +272,12 @@ public class JisuanjiActivity extends AppCompatActivity {
             }
         }else{
             if(afterInput.equals(PasswordAfterUnlocked)){
+                boolean locked = SharedPrefrenceUtil.getBoolean(JisuanjiActivity.this,"lockSettings",false);//为true时， 授权页点击了锁定
+                long lockedTime = SharedPrefrenceUtil.getLong(JisuanjiActivity.this,"lockSettingsTime",System.currentTimeMillis());//锁定设置时的时间
+                boolean isUnlockedPasswordInvalidAfterLoked = SharedPrefrenceUtil.getBoolean(JisuanjiActivity.this,"isUnlockedPasswordInvalidAfterLoked",false);//是否解除了锁定20分钟后密码无效
+                if(locked&&System.currentTimeMillis()-lockedTime>20*60*1000&&isUnlockedPasswordInvalidAfterLoked){
+                    return;
+                }
                 mainPageType = SharedPrefrenceUtil.getInt(JisuanjiActivity.this,"mainPageType",1);
                 Intent in = new Intent();
 

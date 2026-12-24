@@ -65,12 +65,18 @@ public class MainActivity extends AppCompatActivity {
     private FrameLayoutUtil frameLayoutUtil = new FrameLayoutUtil();
     private NetWorkUpdateDialog netWorkUpdateDialog;
     private boolean isHint1Selected,isHint2Selected;
-    private boolean isShowKinXinYuLe = true;
+    private boolean isButtonLocked = true;
     private StringBuilder kaixinyuleRecord = new StringBuilder();
     FlashlightHelper flashlightHelper;
     private int logoClickedNumber = 0;
     private int defaultBackGround = 1;
     private boolean isFlashlightTurnOn = false;
+
+    private int resourceSin;
+    private int resourceUnlockedPlay,resourceUnlockedDase,resourceUnlockedLocation,resourceUnlockedRun,resourceUnlockedRuning;
+    private int resourceLockedPlay,resourceLockedDase,resourceLockedLocation,resourceLockedRun,resourceLockedRuning;
+
+
     @SuppressLint("ClickableViewAccessibility")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -186,21 +192,21 @@ public class MainActivity extends AppCompatActivity {
                         onclickSetPinDian(3);
                         break;
                         case R.id.iv_plays:
-                            if(isShowKinXinYuLe){
+                            if(isButtonLocked){
                                 generateKinXinYuLeRecord("开");
                             }else{
                                 jumpToActivity(PlaySettingActivity.class);
                             }
                         break;
                     case R.id.iv_dase:
-                        if(isShowKinXinYuLe){
+                        if(isButtonLocked){
                             generateKinXinYuLeRecord("心");
                         }else{
                             jumpToActivity(DaseSettingActivity.class);
                         }
                         break;
                     case R.id.iv_location_setting:
-                        if(isShowKinXinYuLe){
+                        if(isButtonLocked){
                             generateKinXinYuLeRecord("娱");
                         }else{
                             jumpToActivity(LocationSettingActivity.class);
@@ -214,7 +220,7 @@ public class MainActivity extends AppCompatActivity {
                             return;
                         }
 
-                        if(!isLockSetting&&isShowKinXinYuLe){
+                        if(!isLockSetting&&isButtonLocked){
                             return;
                         }
                         boolean refreshedData=SharedPrefrenceUtil.getBoolean(MainActivity.this,"lockStartRunning",false);
@@ -233,13 +239,13 @@ public class MainActivity extends AppCompatActivity {
                         if(isLockSetting){
                             if(isRunning){
                                 SharedPrefrenceUtil.saveBoolean(MainActivity.this,"isRunning",false);
-                                iv_run_program.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.mipmap.icon_home_le_un_1));
+                                iv_run_program.setImageDrawable(getResources().getDrawable(resourceLockedRun));
                                 resetLocation();
                             }else{
 
                                 SharedPrefrenceUtil.saveBoolean(MainActivity.this,"isRunning",true);
                                 addRunedNumber();
-                                iv_run_program.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.mipmap.icon_home_le_run_1));
+                                iv_run_program.setImageDrawable(getResources().getDrawable(resourceLockedRuning));
                             }
                         }else{
                             if(isRunning){
@@ -386,15 +392,15 @@ public class MainActivity extends AppCompatActivity {
                                 if(logoClickedNumber==3){
                                     kaixinyuleRecord.setLength(0);
                                     logoClickedNumber = 0;
-                                    isShowKinXinYuLe = false;
-                                    iv_plays.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.drawable.selector_plays_1));
-                                    iv_dase.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.drawable.selector_dase_1));
-                                    iv_location_setting.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.drawable.selector_location_setting_1));
+                                    isButtonLocked = false;
+                                    iv_plays.setImageDrawable(getResources().getDrawable(resourceUnlockedPlay));
+                                    iv_dase.setImageDrawable(getResources().getDrawable(resourceUnlockedDase));
+                                    iv_location_setting.setImageDrawable(getResources().getDrawable(resourceUnlockedLocation));
                                     boolean isRunning = SharedPrefrenceUtil.getBoolean(MainActivity.this,"isRunning",false);
                                     if(isRunning){
-                                        iv_run_program.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.drawable.selector_run_program_houtai));
+                                        iv_run_program.setImageDrawable(getResources().getDrawable(resourceLockedRuning));
                                     }else{
-                                        iv_run_program.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.drawable.selector_run_program_1));
+                                        iv_run_program.setImageDrawable(getResources().getDrawable(resourceUnlockedRun));
                                     }
                                 }
                             }
@@ -695,6 +701,59 @@ public class MainActivity extends AppCompatActivity {
         }
     }
     private void setUseMainPageButton(int mainPageType){
+        switch (mainPageType){
+            case 1:
+                resourceSin = com.majiang.majianglibrary.R.drawable.selector_sin_1;
+
+                resourceUnlockedPlay = com.majiang.majianglibrary.R.drawable.selector_plays_1;
+                resourceUnlockedDase = com.majiang.majianglibrary.R.drawable.selector_dase_1;
+                resourceUnlockedLocation = com.majiang.majianglibrary.R.drawable.selector_location_setting_1;
+                resourceUnlockedRun = com.majiang.majianglibrary.R.drawable.selector_run_program_1;
+                resourceUnlockedRuning  = com.majiang.majianglibrary.R.drawable.selector_run_program_houtai;
+
+                resourceLockedPlay = com.majiang.majianglibrary.R.mipmap.icon_home_play_1;
+                resourceLockedDase = com.majiang.majianglibrary.R.mipmap.icon_home_dase_1;
+                resourceLockedLocation = com.majiang.majianglibrary.R.mipmap.icon_home_location_1;
+                resourceLockedRun = com.majiang.majianglibrary.R.mipmap.icon_home_not_run_1;
+                resourceLockedRuning = com.majiang.majianglibrary.R.mipmap.icon_home_runing_1;
+
+
+                break;
+            case 2:
+                resourceSin = com.majiang.majianglibrary.R.drawable.selector_sin_2;
+
+                resourceUnlockedPlay = com.majiang.majianglibrary.R.drawable.selector_plays_2;
+                resourceUnlockedDase = com.majiang.majianglibrary.R.drawable.selector_dase_2;
+                resourceUnlockedLocation = com.majiang.majianglibrary.R.drawable.selector_location_setting_2;
+                resourceUnlockedRun = com.majiang.majianglibrary.R.drawable.selector_run_program_2;
+                resourceUnlockedRuning  = com.majiang.majianglibrary.R.drawable.selector_run_program_houtai;
+
+                resourceLockedPlay = com.majiang.majianglibrary.R.mipmap.icon_home_play_2;
+                resourceLockedDase = com.majiang.majianglibrary.R.mipmap.icon_home_dase_2;
+                resourceLockedLocation = com.majiang.majianglibrary.R.mipmap.icon_home_location_2;
+                resourceLockedRun = com.majiang.majianglibrary.R.mipmap.icon_home_not_run_2;
+                resourceLockedRuning = com.majiang.majianglibrary.R.mipmap.icon_home_runing_2;
+
+                break;
+            case 3:
+                resourceSin = com.majiang.majianglibrary.R.drawable.selector_sin_3;
+
+                resourceUnlockedPlay = com.majiang.majianglibrary.R.drawable.selector_plays_3;
+                resourceUnlockedDase = com.majiang.majianglibrary.R.drawable.selector_dase_3;
+                resourceUnlockedLocation = com.majiang.majianglibrary.R.drawable.selector_location_setting_3;
+                resourceUnlockedRun = com.majiang.majianglibrary.R.drawable.selector_run_program_3;
+                resourceUnlockedRuning  = com.majiang.majianglibrary.R.drawable.selector_run_program_houtai;
+
+                resourceLockedPlay = com.majiang.majianglibrary.R.mipmap.icon_home_play_3;
+                resourceLockedDase = com.majiang.majianglibrary.R.mipmap.icon_home_dase_3;
+                resourceLockedLocation = com.majiang.majianglibrary.R.mipmap.icon_home_location_3;
+                resourceLockedRun = com.majiang.majianglibrary.R.mipmap.icon_home_not_run_3;
+                resourceLockedRuning = com.majiang.majianglibrary.R.mipmap.icon_home_runing_3;
+                break;
+        }
+        iv_sin.setImageResource(resourceSin);
+
+
 
     }
 
@@ -778,35 +837,35 @@ public class MainActivity extends AppCompatActivity {
         //设置是否锁定了设置
         boolean isLockSettingg= SharedPrefrenceUtil.getBoolean(MainActivity.this,"lockSettings",false);
         if(isLockSettingg){//已锁定设置
-            iv_plays.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.mipmap.icon_home_kai_1));
-            iv_dase.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.mipmap.icon_home_xin_1));
-            iv_location_setting.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.mipmap.icon_home_yu_1));
+            iv_plays.setImageDrawable(getResources().getDrawable(resourceLockedPlay));
+            iv_dase.setImageDrawable(getResources().getDrawable(resourceLockedDase));
+            iv_location_setting.setImageDrawable(getResources().getDrawable(resourceLockedLocation));
             iv_plays.setEnabled(false);
             iv_dase.setEnabled(false);
             iv_location_setting.setEnabled(false);
             if(isRunning){
-                iv_run_program.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.mipmap.icon_home_le_run_1));
+                iv_run_program.setImageDrawable(getResources().getDrawable(resourceLockedRuning));
             }else{
-                iv_run_program.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.mipmap.icon_home_le_un_1));
+                iv_run_program.setImageDrawable(getResources().getDrawable(resourceLockedRun));
             }
         }else{
-            if(isShowKinXinYuLe){
-                iv_plays.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.mipmap.icon_home_kai_1));
-                iv_dase.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.mipmap.icon_home_xin_1));
-                iv_location_setting.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.mipmap.icon_home_yu_1));
+            if(isButtonLocked){
+                iv_plays.setImageDrawable(getResources().getDrawable(resourceLockedPlay));
+                iv_dase.setImageDrawable(getResources().getDrawable(resourceLockedDase));
+                iv_location_setting.setImageDrawable(getResources().getDrawable(resourceLockedLocation));
                 if(isRunning){
-                    iv_run_program.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.mipmap.icon_home_le_run_1));
+                    iv_run_program.setImageDrawable(getResources().getDrawable(resourceLockedRuning));
                 }else{
-                    iv_run_program.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.mipmap.icon_home_le_un_1));
+                    iv_run_program.setImageDrawable(getResources().getDrawable(resourceLockedRun));
                 }
             }else{
-                iv_plays.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.drawable.selector_plays_1));
-                iv_dase.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.drawable.selector_dase_1));
-                iv_location_setting.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.drawable.selector_location_setting_1));
+                iv_plays.setImageDrawable(getResources().getDrawable(resourceUnlockedPlay));
+                iv_dase.setImageDrawable(getResources().getDrawable(resourceUnlockedDase));
+                iv_location_setting.setImageDrawable(getResources().getDrawable(resourceUnlockedLocation));
                 if(isRunning){
-                    iv_run_program.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.drawable.selector_run_program_houtai));
+                    iv_run_program.setImageDrawable(getResources().getDrawable(resourceUnlockedRuning));
                 }else{
-                    iv_run_program.setImageDrawable(getResources().getDrawable(com.majiang.majianglibrary.R.drawable.selector_run_program_1));
+                    iv_run_program.setImageDrawable(getResources().getDrawable(resourceUnlockedRun));
                 }
             }
         }

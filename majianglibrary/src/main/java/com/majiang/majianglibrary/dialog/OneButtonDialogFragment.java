@@ -143,6 +143,7 @@ public class OneButtonDialogFragment extends DialogFragment {
     }
     private void onYes(){
         if(getActivity() instanceof PasswordInputActivity){
+            SharedPrefrenceUtil.saveLong(getContext(),"lockSettingsTime",System.currentTimeMillis());//锁定设置时的时间
             SharedPrefrenceUtil.saveBoolean(getContext(),"lockSettings",true);//锁定设置
             ((PasswordInputActivity)getActivity()).startRun();
         }
