@@ -66,7 +66,7 @@ public class OneButtonDialogFragment extends DialogFragment {
         setTitleContent();
     }
     private void setTitleContent(){
-        String content = getResources().getString(R.string.dialog_suoding_title);
+        String content = getResources().getString(R.string.dialog_suoding_title_1);
         SpannableString sp = new SpannableString(content);
         //设置文本大小
         RelativeSizeSpan span1 = new RelativeSizeSpan(2);

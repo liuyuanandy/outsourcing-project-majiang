@@ -393,6 +393,8 @@ public class MainActivity extends AppCompatActivity {
                                     kaixinyuleRecord.setLength(0);
                                     logoClickedNumber = 0;
                                     isButtonLocked = false;
+
+
                                     iv_plays.setImageDrawable(getResources().getDrawable(resourceUnlockedPlay));
                                     iv_dase.setImageDrawable(getResources().getDrawable(resourceUnlockedDase));
                                     iv_location_setting.setImageDrawable(getResources().getDrawable(resourceUnlockedLocation));

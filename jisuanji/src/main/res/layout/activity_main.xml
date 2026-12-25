@@ -35,24 +35,24 @@
             <View
                 android:id = "@+id/v_top_back"
                 android:layout_width="720px"
-                android:layout_height="470px"
+                android:layout_height="435px"
                 >
             </View>
             <ImageView
                 android:id = '@+id/iv_xi'
-                android:layout_width="90px"
-                android:layout_height="104px"
-                android:layout_marginLeft="315px"
-                android:layout_marginTop="10px"
+                android:layout_width="78px"
+                android:layout_height="90px"
+                android:layout_marginLeft="320px"
+                android:layout_marginTop="5px"
                 android:scaleType="fitXY"
                 android:tag = "西"
                 android:src = "@mipmap/icon_fangwei_3"></ImageView>
             <ImageView
                 android:id = '@+id/iv_bei'
-                android:layout_width="90px"
-                android:layout_height="104px"
+                android:layout_width="78px"
+                android:layout_height="90px"
                 android:layout_marginLeft="150px"
-                android:layout_marginTop="184px"
+                android:layout_marginTop="167px"
                 android:scaleType="fitXY"
                 android:tag = "北"
                 android:src = "@mipmap/icon_fangwei_4"></ImageView>
@@ -61,24 +61,24 @@
                 android:layout_width="220px"
                 android:layout_height="220px"
                 android:layout_marginLeft="250px"
-                android:layout_marginTop="120px"
+                android:layout_marginTop="104px"
                 android:scaleType="fitXY"
                 android:src = "@mipmap/ma_jiang_zhuo_pan_1"></ImageView>
             <ImageView
                 android:id = '@+id/iv_nan'
-                android:layout_width="90px"
-                android:layout_height="104px"
+                android:layout_width="78px"
+                android:layout_height="90px"
                 android:layout_marginLeft="485px"
-                android:layout_marginTop="184px"
+                android:layout_marginTop="167px"
                 android:scaleType="fitXY"
                 android:tag = "南"
                 android:src = "@mipmap/icon_fangwei_2"></ImageView>
             <ImageView
                 android:id = '@+id/iv_dong'
-                android:layout_width="90px"
-                android:layout_height="104px"
-                android:layout_marginLeft="315px"
-                android:layout_marginTop="350px"
+                android:layout_width="78px"
+                android:layout_height="90px"
+                android:layout_marginLeft="320px"
+                android:layout_marginTop="340px"
                 android:scaleType="fitXY"
                 android:tag = "东"
                 android:src = "@mipmap/icon_fangwei_1"></ImageView>
@@ -370,7 +370,7 @@
                             android:layout_marginLeft="70px"
                             android:layout_marginTop="10px"
                             android:gravity="center"
-                            android:text="检测扑克麻将1"
+                            android:text="检测作弊麻将"
                             android:textColor="@color/color901935"
                             android:textStyle="bold"
                             android:textSize="36px"
@@ -391,7 +391,7 @@
                             android:layout_marginLeft="400px"
                             android:layout_marginTop="10px"
                             android:gravity="center"
-                            android:text="检测扑克麻将2"
+                            android:text="检测作弊扑克"
                             android:textColor="@color/color901935"
                             android:textStyle="bold"
                             android:textSize="36px"
@@ -541,14 +541,14 @@
                         <TextView
                             android:id="@+id/tv_jiancexiaoguo_1"
                             android:layout_width="108px"
-                            android:layout_height="160px"
+                            android:layout_height="150px"
                             android:layout_marginLeft="50px"
                             android:layout_marginTop="20px"
                             android:gravity="center"
                             android:text="检测\n透视\n扑克"
                             android:textColor="#ffffff"
                             android:textStyle="bold"
-                            android:textSize="36px"
+                            android:textSize="34px"
                             android:lineSpacingExtra="-2dp"
                             android:background="@drawable/shape_107"
                             ></TextView>
@@ -557,20 +557,20 @@
                             android:layout_width="8px"
                             android:layout_height="50px"
                             android:layout_marginLeft="100px"
-                            android:layout_marginTop="180px"
+                            android:layout_marginTop="170px"
                             android:background="#ffffff"
                             ></View>
                         <TextView
                             android:id="@+id/tv_jiancexiaoguo_2"
                             android:layout_width="108px"
-                            android:layout_height="160px"
+                            android:layout_height="150px"
                             android:layout_marginLeft="178px"
                             android:layout_marginTop="20px"
                             android:gravity="center"
                             android:text="检测\n透视\n麻将"
                             android:textColor="#ffffff"
                             android:textStyle="bold"
-                            android:textSize="36px"
+                            android:textSize="34px"
                             android:lineSpacingExtra="-2dp"
                             android:background="@drawable/shape_107"
                             ></TextView>
@@ -586,14 +586,14 @@
                         <TextView
                             android:id="@+id/tv_jiancexiaoguo_3"
                             android:layout_width="108px"
-                            android:layout_height="160px"
+                            android:layout_height="150px"
                             android:layout_marginLeft="306px"
                             android:layout_marginTop="20px"
                             android:gravity="center"
                             android:text="检测\n1对1\n扑克"
                             android:textColor="#ffffff"
                             android:textStyle="bold"
-                            android:textSize="36px"
+                            android:textSize="34px"
                             android:lineSpacingExtra="-2dp"
                             android:background="@drawable/shape_107"
                             ></TextView>
@@ -610,14 +610,14 @@
                         <TextView
                             android:id="@+id/tv_jiancexiaoguo_4"
                             android:layout_width="108px"
-                            android:layout_height="160px"
+                            android:layout_height="150px"
                             android:layout_marginLeft="434px"
                             android:layout_marginTop="20px"
                             android:gravity="center"
                             android:text="检测\n1对1\n麻将"
                             android:textColor="#ffffff"
                             android:textStyle="bold"
-                            android:textSize="36px"
+                            android:textSize="34px"
                             android:lineSpacingExtra="-2dp"
                             android:background="@drawable/shape_107"
                             ></TextView>
@@ -635,14 +635,14 @@
                         <TextView
                             android:id="@+id/tv_jiancexiaoguo_5"
                             android:layout_width="108px"
-                            android:layout_height="160px"
+                            android:layout_height="150px"
                             android:layout_marginLeft="562px"
                             android:layout_marginTop="20px"
                             android:gravity="center"
                             android:text="检测\n程序\n麻将"
                             android:textColor="#ffffff"
                             android:textStyle="bold"
-                            android:textSize="36px"
+                            android:textSize="34px"
                             android:lineSpacingExtra="-2dp"
                             android:background="@drawable/shape_107"
                             ></TextView>
@@ -651,7 +651,7 @@
                             android:layout_width="8px"
                             android:layout_height="50px"
                             android:layout_marginLeft="612px"
-                            android:layout_marginTop="180px"
+                            android:layout_marginTop="170px"
                             android:background="#ffffff"
                             ></View>
                         <View
@@ -659,7 +659,7 @@
                             android:layout_width="520px"
                             android:layout_height="8px"
                             android:layout_marginLeft="100px"
-                            android:layout_marginTop="222px"
+                            android:layout_marginTop="212px"
                             android:background="#ffffff"
                             ></View>
                         <TextView
@@ -715,7 +715,7 @@
                             android:layout_width="440px"
                             android:layout_height="80px"
                             android:layout_marginLeft="140px"
-                            android:layout_marginTop="158px"
+                            android:layout_marginTop="148px"
                             android:gravity="center"
                             android:text="防作弊手机检测视频效果"
                             android:textColor="#FFFFFF"
@@ -727,7 +727,7 @@
                             android:layout_width="440px"
                             android:layout_height="70px"
                             android:layout_marginLeft="140px"
-                            android:layout_marginTop="250px"
+                            android:layout_marginTop="240px"
                             android:background="@mipmap/icon_shoujishiyongshouming"
                             android:scaleType="fitXY"
                             ></ImageView>
@@ -736,7 +736,7 @@
                             android:layout_width="440px"
                             android:layout_height="70px"
                             android:layout_marginLeft="140px"
-                            android:layout_marginTop="250px"
+                            android:layout_marginTop="240px"
                             android:gravity="center"
                             android:text="防作弊手机如何使用"
                             android:textColor="@color/color901935"

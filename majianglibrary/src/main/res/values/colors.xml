@@ -29,6 +29,8 @@
     <color name="color16A9FF">#16A9FF</color>
     <color name="color1fc758">#1fc758</color>
     <color name="color26b6e8">#26b6e8</color>
+    <color name="majiang_beijing_text_color">#1e2543</color>
+    <color name="majiang_beijing_pressed">#53555f</color>
     <color name="majiang_beijing_1">#3a53bd</color>
     <color name="majiang_beijing_2">#97a435</color>
     <color name="majiang_beijing_3">#ceaa4f</color>

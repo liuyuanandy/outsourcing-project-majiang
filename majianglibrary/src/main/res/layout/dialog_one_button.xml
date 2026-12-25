@@ -28,7 +28,7 @@
                 android:layout_marginRight="10dp"
                 android:layout_gravity="center_vertical"
                 android:gravity="center"
-                android:text = "@string/dialog_suoding_title"
+                android:text = "@string/dialog_suoding_title_1"
                 android:textSize="16sp"
                 android:textColor="#333333"
                 />
