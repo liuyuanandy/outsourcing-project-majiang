@@ -5,6 +5,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.Handler;
 import android.util.Log;
 import android.view.MotionEvent;
 import android.view.View;
@@ -71,6 +72,8 @@ public class MainActivity extends AppCompatActivity {
     private int logoClickedNumber = 0;
     private int defaultBackGround = 1;
     private boolean isFlashlightTurnOn = false;
+
+    private Handler handler = new Handler();
 
     private int resourceSin;
     private int resourceUnlockedPlay,resourceUnlockedDase,resourceUnlockedLocation,resourceUnlockedRun,resourceUnlockedRuning;
@@ -393,6 +396,14 @@ public class MainActivity extends AppCompatActivity {
                                     kaixinyuleRecord.setLength(0);
                                     logoClickedNumber = 0;
                                     isButtonLocked = false;
+
+                                    //等待20分钟，20分钟后跳转到计算器页面，并关闭其他页面
+                                    handler.postDelayed(new Runnable() {
+                                        @Override
+                                        public void run() {
+                                            jumpToJisuanjiActivity();
+                                        }
+                                    }, 20 * 60 * 1000);
 
 
                                     iv_plays.setImageDrawable(getResources().getDrawable(resourceUnlockedPlay));
@@ -766,6 +777,13 @@ public class MainActivity extends AppCompatActivity {
         startActivity(in);
 
     }
+    private void jumpToJisuanjiActivity(){
+        Intent in = new Intent();
+        in.setClass(MainActivity.this, JisuanjiActivity.class);
+        in.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(in);
+        finish();
+    }
     private void jumpToChangeTextActivity(){
         Intent in  = new Intent();
         in.putExtra("changeLocation",1);
@@ -949,5 +967,13 @@ public class MainActivity extends AppCompatActivity {
         int numberNow = SharedPrefrenceUtil.getInt(this,"currentRundedNumber",0);
         int number = numberNow+1;
         SharedPrefrenceUtil.saveInt(this,"currentRundedNumber",number);
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (handler != null) {
+            handler.removeCallbacksAndMessages(null);
+        }
     }
 }
