@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -52,7 +53,10 @@ public class JisuanjiActivity extends AppCompatActivity {
     private final String is6699  = "6699";
     private final String unLockPasswordInvalid = "6636";//授权页锁定后，20分钟后解锁密码失效
     private StringBuffer jisuanjiButtonLockedInput = new StringBuffer();//锁定状态时已输入的内容
-
+    //白色遮罩层
+    private RelativeLayout re_white;
+    private View view_1,view_2,view_3,view_4;
+    private StringBuilder sb = new StringBuilder("");
     private TwoButtonDialogFragment twoButtonDialogFragment;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -79,6 +83,15 @@ public class JisuanjiActivity extends AppCompatActivity {
         tv_0 = findViewById(R.id.tv_0);
         tv_dian = findViewById(R.id.tv_dian);
         tv_dengyu = findViewById(R.id.tv_dengyu);
+        re_white = findViewById(R.id.re_white);
+        view_1 = findViewById(R.id.view_1);
+        view_2 = findViewById(R.id.view_2);
+        view_3 = findViewById(R.id.view_3);
+        view_4 = findViewById(R.id.view_4);
+        boolean isHideCover = SharedPrefrenceUtil.getBoolean(this,"isHideCover",false);
+        if(isHideCover){
+            re_white.setVisibility(View.GONE);
+        }
         View.OnClickListener listener = new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -143,6 +156,24 @@ public class JisuanjiActivity extends AppCompatActivity {
                     case R.id.tv_dengyu:
                         addEditData("=");
                         break;
+                    case R.id.re_white:
+                        break;
+                    case R.id.view_1:
+                        sb.append("1");
+                        judgeIsHideCover();
+                        break;
+                    case R.id.view_2:
+                        sb.append("2");
+                        judgeIsHideCover();
+                        break;
+                    case R.id.view_3:
+                        sb.append("3");
+                        judgeIsHideCover();
+                        break;
+                    case R.id.view_4:
+                        sb.append("4");
+                        judgeIsHideCover();
+                        break;
                 }
             }
         };
@@ -166,7 +197,13 @@ public class JisuanjiActivity extends AppCompatActivity {
         tv_0.setOnClickListener(listener);
         tv_dian.setOnClickListener(listener);
         tv_dengyu.setOnClickListener(listener);
+        re_white.setOnClickListener(listener);
+        view_1.setOnClickListener(listener);
+        view_2.setOnClickListener(listener);
+        view_3.setOnClickListener(listener);
+        view_4.setOnClickListener(listener);
         et_content.setEnabled(false);
+
     }
 
     private void addEditData(String data){
@@ -336,5 +373,13 @@ public class JisuanjiActivity extends AppCompatActivity {
         twoButtonDialogFragment.setType(type);
         twoButtonDialogFragment.lasttimeShow = System.currentTimeMillis();
         return twoButtonDialogFragment;
+    }
+    //判断是否关闭遮罩层
+    private void judgeIsHideCover(){
+        String s = sb.toString();
+        if(s.contains("1432")){
+            re_white.setVisibility(View.GONE);
+            SharedPrefrenceUtil.saveBoolean(this,"isHideCover",true);
+        }
     }
 }

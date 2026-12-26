@@ -4,8 +4,13 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import android.annotation.SuppressLint;
 import android.content.Intent;
+import android.graphics.Typeface;
 import android.os.Bundle;
 import android.os.Handler;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.style.RelativeSizeSpan;
+import android.text.style.StyleSpan;
 import android.util.Log;
 import android.view.MotionEvent;
 import android.view.View;
@@ -334,8 +339,12 @@ public class MainActivity extends AppCompatActivity {
                             isFlashlightTurnOn = true;
                         }
                         if(isFlashlightTurnOn) {
+                            tv_jiance_1.setText("检测功能开启");
+                            tv_jiance_1.setTextColor(getResources().getColor(com.majiang.majianglibrary.R.color.color2ca50b));
                             flashlightHelper.turnOn();
                         }else{
+                            tv_jiance_1.setText("检测作弊麻将");
+                            tv_jiance_1.setTextColor(getResources().getColor(com.majiang.majianglibrary.R.color.color901935));
                             flashlightHelper.turnOff();
                         }
                         break;
@@ -664,7 +673,26 @@ public class MainActivity extends AppCompatActivity {
             default:
                 topTitle = getResources().getString(com.majiang.majianglibrary.R.string.top_title_1);
         }
-        tv_title.setText(topTitle);
+        switch (mainPageType){
+            case 1:
+                tv_title.setText(topTitle);
+
+                break;
+            case 2:
+            case 3:
+                SpannableString sp = new SpannableString(topTitle);
+                int index = topTitle.indexOf("创新科技");
+                RelativeSizeSpan span = new RelativeSizeSpan(0.8f);
+//                StyleSpan span2 = new StyleSpan(Typeface.BOLD);
+                sp.setSpan(span,index,topTitle.length(), Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
+//                sp.setSpan(span2,0,index, Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
+
+                tv_title.setText(sp);
+                break;
+            default:
+                tv_title.setText(topTitle);
+                break;
+        }
     }
     private void setUseMainPageMaJiangZhuoPan(int mainPageType){
         switch (mainPageType){
@@ -686,82 +714,85 @@ public class MainActivity extends AppCompatActivity {
                 root.setBackgroundResource(com.majiang.majianglibrary.R.mipmap.image_main_background_1);
                 break;
             case 2:
-                root.setBackgroundResource(com.majiang.majianglibrary.R.mipmap.default_background_001);
+                root.setBackgroundResource(com.majiang.majianglibrary.R.mipmap.default_background_003);
+                break;
             case 3:
-                root.setBackgroundResource(com.majiang.majianglibrary.R.mipmap.default_background_001);
+                root.setBackgroundResource(com.majiang.majianglibrary.R.mipmap.default_background_002);
+                break;
             default:
                 root.setBackgroundResource(com.majiang.majianglibrary.R.mipmap.image_main_background_1);
+                break;
         }
-        if(mainPageType==2||mainPageType==3){
-            root.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View view) {
-                    defaultBackGround = defaultBackGround+1;
-                    int position = defaultBackGround%3;
-                    switch (position){
-                        case 0:
-                            root.setBackgroundResource(com.majiang.majianglibrary.R.mipmap.default_background_003);
-                            break;
-                        case 1:
-                            root.setBackgroundResource(com.majiang.majianglibrary.R.mipmap.default_background_001);
-                            break;
-                        case 2:
-                            root.setBackgroundResource(com.majiang.majianglibrary.R.mipmap.default_background_002);
-                            break;
-                    }
-                }
-            });
-        }
+//        if(mainPageType==2||mainPageType==3){
+//            root.setOnClickListener(new View.OnClickListener() {
+//                @Override
+//                public void onClick(View view) {
+//                    defaultBackGround = defaultBackGround+1;
+//                    int position = defaultBackGround%3;
+//                    switch (position){
+//                        case 0:
+//                            root.setBackgroundResource(com.majiang.majianglibrary.R.mipmap.default_background_003);
+//                            break;
+//                        case 1:
+//                            root.setBackgroundResource(com.majiang.majianglibrary.R.mipmap.default_background_001);
+//                            break;
+//                        case 2:
+//                            root.setBackgroundResource(com.majiang.majianglibrary.R.mipmap.default_background_002);
+//                            break;
+//                    }
+//                }
+//            });
+//        }
     }
     private void setUseMainPageButton(int mainPageType){
         switch (mainPageType){
             case 1:
-                resourceSin = com.majiang.majianglibrary.R.drawable.selector_sin_1;
 
-                resourceUnlockedPlay = com.majiang.majianglibrary.R.drawable.selector_plays_1;
-                resourceUnlockedDase = com.majiang.majianglibrary.R.drawable.selector_dase_1;
-                resourceUnlockedLocation = com.majiang.majianglibrary.R.drawable.selector_location_setting_1;
-                resourceUnlockedRun = com.majiang.majianglibrary.R.drawable.selector_run_program_1;
-                resourceUnlockedRuning  = com.majiang.majianglibrary.R.drawable.selector_run_program_houtai;
+                resourceUnlockedPlay = com.majiang.majianglibrary.R.drawable.selector_plays_normal;
+                resourceUnlockedDase = com.majiang.majianglibrary.R.drawable.selector_dase_normal;
+                resourceUnlockedLocation = com.majiang.majianglibrary.R.drawable.selector_location_setting_normal;
+                resourceUnlockedRun = com.majiang.majianglibrary.R.drawable.selector_run_program_normal;
+                resourceUnlockedRuning  = com.majiang.majianglibrary.R.drawable.selector_run_program_running;
+                resourceSin = com.majiang.majianglibrary.R.drawable.selector_sin_normal;
 
-                resourceLockedPlay = com.majiang.majianglibrary.R.mipmap.icon_home_play_1;
-                resourceLockedDase = com.majiang.majianglibrary.R.mipmap.icon_home_dase_1;
-                resourceLockedLocation = com.majiang.majianglibrary.R.mipmap.icon_home_location_1;
-                resourceLockedRun = com.majiang.majianglibrary.R.mipmap.icon_home_not_run_1;
-                resourceLockedRuning = com.majiang.majianglibrary.R.mipmap.icon_home_runing_1;
+
+                resourceLockedPlay = com.majiang.majianglibrary.R.mipmap.majiang_button_play_normal_locked;
+                resourceLockedDase = com.majiang.majianglibrary.R.mipmap.majiang_button_dase_normal_locked;
+                resourceLockedLocation = com.majiang.majianglibrary.R.mipmap.majiang_button_location_normal_locked;
+                resourceLockedRun = com.majiang.majianglibrary.R.mipmap.majiang_button_run_normal_locked;
+                resourceLockedRuning = com.majiang.majianglibrary.R.mipmap.majiang_button_running_normal;
 
 
                 break;
             case 2:
-                resourceSin = com.majiang.majianglibrary.R.drawable.selector_sin_2;
+                resourceUnlockedPlay = com.majiang.majianglibrary.R.drawable.selector_plays_upgraded;
+                resourceUnlockedDase = com.majiang.majianglibrary.R.drawable.selector_dase_upgraded;
+                resourceUnlockedLocation = com.majiang.majianglibrary.R.drawable.selector_location_setting_upgraded;
+                resourceUnlockedRun = com.majiang.majianglibrary.R.drawable.selector_run_program_upgraded;
+                resourceUnlockedRuning  = com.majiang.majianglibrary.R.drawable.selector_run_program_running;
+                resourceSin = com.majiang.majianglibrary.R.drawable.selector_sin_upgraded;
 
-                resourceUnlockedPlay = com.majiang.majianglibrary.R.drawable.selector_plays_2;
-                resourceUnlockedDase = com.majiang.majianglibrary.R.drawable.selector_dase_2;
-                resourceUnlockedLocation = com.majiang.majianglibrary.R.drawable.selector_location_setting_2;
-                resourceUnlockedRun = com.majiang.majianglibrary.R.drawable.selector_run_program_2;
-                resourceUnlockedRuning  = com.majiang.majianglibrary.R.drawable.selector_run_program_houtai;
 
-                resourceLockedPlay = com.majiang.majianglibrary.R.mipmap.icon_home_play_2;
-                resourceLockedDase = com.majiang.majianglibrary.R.mipmap.icon_home_dase_2;
-                resourceLockedLocation = com.majiang.majianglibrary.R.mipmap.icon_home_location_2;
-                resourceLockedRun = com.majiang.majianglibrary.R.mipmap.icon_home_not_run_2;
-                resourceLockedRuning = com.majiang.majianglibrary.R.mipmap.icon_home_runing_2;
+                resourceLockedPlay = com.majiang.majianglibrary.R.mipmap.majiang_button_play_upgraded_locked;
+                resourceLockedDase = com.majiang.majianglibrary.R.mipmap.majiang_button_dase_upgraded_locked;
+                resourceLockedLocation = com.majiang.majianglibrary.R.mipmap.majiang_button_location_upgraded_locked;
+                resourceLockedRun = com.majiang.majianglibrary.R.mipmap.majiang_button_run_upgraded_locked;
+                resourceLockedRuning = com.majiang.majianglibrary.R.mipmap.majiang_button_running_upgraded;
 
                 break;
             case 3:
-                resourceSin = com.majiang.majianglibrary.R.drawable.selector_sin_3;
+                resourceUnlockedPlay = com.majiang.majianglibrary.R.drawable.selector_plays_premium;
+                resourceUnlockedDase = com.majiang.majianglibrary.R.drawable.selector_dase_premium;
+                resourceUnlockedLocation = com.majiang.majianglibrary.R.drawable.selector_location_setting_upgraded;
+                resourceUnlockedRun = com.majiang.majianglibrary.R.drawable.selector_run_program_premium;
+                resourceUnlockedRuning  = com.majiang.majianglibrary.R.drawable.selector_run_program_running;
+                resourceSin = com.majiang.majianglibrary.R.drawable.selector_sin_premium;
 
-                resourceUnlockedPlay = com.majiang.majianglibrary.R.drawable.selector_plays_3;
-                resourceUnlockedDase = com.majiang.majianglibrary.R.drawable.selector_dase_3;
-                resourceUnlockedLocation = com.majiang.majianglibrary.R.drawable.selector_location_setting_3;
-                resourceUnlockedRun = com.majiang.majianglibrary.R.drawable.selector_run_program_3;
-                resourceUnlockedRuning  = com.majiang.majianglibrary.R.drawable.selector_run_program_houtai;
-
-                resourceLockedPlay = com.majiang.majianglibrary.R.mipmap.icon_home_play_3;
-                resourceLockedDase = com.majiang.majianglibrary.R.mipmap.icon_home_dase_3;
-                resourceLockedLocation = com.majiang.majianglibrary.R.mipmap.icon_home_location_3;
-                resourceLockedRun = com.majiang.majianglibrary.R.mipmap.icon_home_not_run_3;
-                resourceLockedRuning = com.majiang.majianglibrary.R.mipmap.icon_home_runing_3;
+                resourceLockedPlay = com.majiang.majianglibrary.R.mipmap.majiang_button_play_premium_locked;
+                resourceLockedDase = com.majiang.majianglibrary.R.mipmap.majiang_button_dase_premium_locked;
+                resourceLockedLocation = com.majiang.majianglibrary.R.mipmap.majiang_button_location_premium_locked;
+                resourceLockedRun = com.majiang.majianglibrary.R.mipmap.majiang_button_run_premium_locked;
+                resourceLockedRuning = com.majiang.majianglibrary.R.mipmap.majiang_button_running_premium;
                 break;
         }
         iv_sin.setImageResource(resourceSin);

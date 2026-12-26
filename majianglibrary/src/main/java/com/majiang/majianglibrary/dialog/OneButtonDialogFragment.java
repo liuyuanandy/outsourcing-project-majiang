@@ -27,6 +27,8 @@ import com.majiang.majianglibrary.PasswordInputActivity;
 import com.majiang.majianglibrary.R;
 import com.majiang.majianglibrary.SharedPrefrenceUtil;
 
+import java.util.Objects;
+
 public class OneButtonDialogFragment extends DialogFragment {
 
     public long lasttimeShow;
@@ -66,7 +68,24 @@ public class OneButtonDialogFragment extends DialogFragment {
         setTitleContent();
     }
     private void setTitleContent(){
-        String content = getResources().getString(R.string.dialog_suoding_title_1);
+        String content1 = getResources().getString(R.string.dialog_suoding_title_1);
+        String content2 = getResources().getString(R.string.dialog_suoding_title_2);
+        String content3 = getResources().getString(R.string.dialog_suoding_title_3);
+        int mainPageType = SharedPrefrenceUtil.getInt(getActivity(),"mainPageType",1);
+        String content = "";
+        switch (mainPageType){
+            case 1:
+                content = content1;
+                break;
+            case 2:
+                content = content2;
+                break;
+            case 3:
+                content = content3;
+                break;
+            default:
+                content= content1;
+        }
         SpannableString sp = new SpannableString(content);
         //设置文本大小
         RelativeSizeSpan span1 = new RelativeSizeSpan(2);
@@ -75,16 +94,52 @@ public class OneButtonDialogFragment extends DialogFragment {
         ForegroundColorSpan span4 = new ForegroundColorSpan(getResources().getColor(R.color.color2ca50b));
         StyleSpan span5 = new StyleSpan(Typeface.BOLD);
         StyleSpan span6 = new StyleSpan(Typeface.BOLD);
+        int position1  = 0;
+        int position2 = 0;
+        switch (mainPageType){
+            case 1:
+                position1 = content.indexOf("揭秘咨询");
+                position2 = content.indexOf("询",position1+4);
+                sp.setSpan(span1,position1,position1+4, Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
+                sp.setSpan(span2,position2,position2+1, Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
+                sp.setSpan(span3,position1,position1+4, Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
+                sp.setSpan(span4,position2,position2+1, Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
+                sp.setSpan(span5,position1,position1+4, Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
+                sp.setSpan(span6,position2,position2+1, Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
+                break;
+            case 2:
+                position1 = content.indexOf("揭秘咨询服务");
+                position2 = content.indexOf("服务",position1+6);
+                sp.setSpan(span1,position1,position1+6, Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
+                sp.setSpan(span2,position2,position2+2, Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
+                sp.setSpan(span3,position1,position1+6, Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
+                sp.setSpan(span4,position2,position2+2, Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
+                sp.setSpan(span5,position1,position1+6, Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
+                sp.setSpan(span6,position2,position2+2, Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
+                break;
+            case 3:
+                position1 = content.indexOf("戒赌揭秘咨询服务");
+                position2 = content.indexOf("服务",position1+8);
+                sp.setSpan(span1,position1,position1+8, Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
+                sp.setSpan(span2,position2,position2+2, Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
+                sp.setSpan(span3,position1,position1+8, Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
+                sp.setSpan(span4,position2,position2+2, Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
+                sp.setSpan(span5,position1,position1+8, Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
+                sp.setSpan(span6,position2,position2+2, Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
+                break;
+            default:
+                position1 = content.indexOf("揭秘咨询");
+                position2 = content.indexOf("询",position1+4);
+                sp.setSpan(span1,position1,position1+4, Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
+                sp.setSpan(span2,position2,position2+1, Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
+                sp.setSpan(span3,position1,position1+4, Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
+                sp.setSpan(span4,position2,position2+1, Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
+                sp.setSpan(span5,position1,position1+4, Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
+                sp.setSpan(span6,position2,position2+1, Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
+                break;
+        }
 
-        int position1 = content.indexOf("揭秘咨询");
-        int position2 = content.indexOf("询",position1+4);
-        Log.e("------------>","position1="+position1+";position2="+position2);
-        sp.setSpan(span1,position1,position1+4, Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
-        sp.setSpan(span2,position2,position2+1, Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
-        sp.setSpan(span3,position1,position1+4, Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
-        sp.setSpan(span4,position2,position2+1, Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
-        sp.setSpan(span5,position1,position1+4, Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
-        sp.setSpan(span6,position2,position2+1, Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
+
         //设置文本
         tv_title.setText(sp);
     }

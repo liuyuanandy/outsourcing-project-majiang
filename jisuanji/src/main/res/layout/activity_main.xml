@@ -308,7 +308,7 @@
                             android:scaleType="fitXY"
                             android:layout_marginLeft="50px"
                             android:layout_marginTop="20px"
-                            android:src = "@drawable/selector_plays_1"
+                            android:src = "@drawable/selector_plays_normal"
                             ></ImageView>
                         <ImageView
                             android:id = "@+id/iv_dase"
@@ -317,7 +317,7 @@
                             android:scaleType="fitXY"
                             android:layout_marginLeft="175px"
                             android:layout_marginTop="20px"
-                            android:src = "@drawable/selector_dase_1"
+                            android:src = "@drawable/selector_dase_normal"
                             ></ImageView>
                         <ImageView
                             android:id = "@+id/iv_location_setting"
@@ -326,7 +326,7 @@
                             android:scaleType="fitXY"
                             android:layout_marginLeft="300px"
                             android:layout_marginTop="20px"
-                            android:src = "@drawable/selector_location_setting_1"
+                            android:src = "@drawable/selector_location_setting_normal"
                             ></ImageView>
                         <ImageView
                             android:id = "@+id/iv_run_program"
@@ -335,7 +335,7 @@
                             android:scaleType="fitXY"
                             android:layout_marginLeft="425px"
                             android:layout_marginTop="20px"
-                            android:src = "@drawable/selector_run_program_1"
+                            android:src = "@drawable/selector_run_program_normal"
                             ></ImageView>
                         <ImageView
                             android:id = "@+id/iv_sin"
@@ -344,7 +344,7 @@
                             android:scaleType="fitXY"
                             android:layout_marginLeft="545px"
                             android:layout_marginTop="20px"
-                            android:src = "@drawable/selector_sin_1"
+                            android:src = "@drawable/selector_sin_normal"
                             ></ImageView>
                     </FrameLayout>
                     <FrameLayout
