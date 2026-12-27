@@ -65,6 +65,7 @@ public class MainActivity2 extends AppCompatActivity {
     private TextView tv_jiance_1,tv_jiance_2;
     private TextView tv_home_hint;
     private ImageView iv_pindian_1,iv_pindian_2,iv_pindian_3,iv_pindian_4;
+    private TextView tv_home_hint_left ,tv_home_hint_right;
     private ArrayList<View> scaleViews = new ArrayList<>();
     private ArrayList<View> scaleTextViews = new ArrayList<>();
     private FrameLayoutUtil frameLayoutUtil = new FrameLayoutUtil();
@@ -121,7 +122,7 @@ public class MainActivity2 extends AppCompatActivity {
         iv_dase = findViewById(R.id.iv_dase);
         iv_location_setting = findViewById(R.id.iv_location_setting);
         iv_run_program = findViewById(R.id.iv_run_program);
-        iv_sin= findViewById(R.id.iv_sin);
+//        iv_sin= findViewById(R.id.iv_sin);
 
         v_hint_1 = findViewById(R.id.v_hint_1);
         v_hint_2 = findViewById(R.id.v_hint_2);
@@ -169,6 +170,10 @@ public class MainActivity2 extends AppCompatActivity {
         tv_jiancexiaoguo_hint_3 = findViewById(R.id.tv_jiancexiaoguo_hint_3);
         tv_jiancexiaoguo_hint_4 = findViewById(R.id.tv_jiancexiaoguo_hint_4);
         tv_home_hint = findViewById(R.id.tv_home_hint);
+        tv_home_hint_left = findViewById(R.id.tv_home_hint_left);
+        tv_home_hint_right = findViewById(R.id.tv_home_hint_right);
+
+
         //检测
         v_jiance_back = findViewById(R.id.v_jiance_back);
         v_jiance_1 = findViewById(R.id.v_jiance_1);
@@ -200,72 +205,18 @@ public class MainActivity2 extends AppCompatActivity {
                         onclickSetPinDian(3);
                         break;
                     case R.id.iv_plays:
-                        if(isButtonLocked){
-                            generateKinXinYuLeRecord("开");
-                        }else{
-                            jumpToActivity(PlaySettingActivity.class);
-                        }
+
                         break;
                     case R.id.iv_dase:
-                        if(isButtonLocked){
-                            generateKinXinYuLeRecord("心");
-                        }else{
-                            jumpToActivity(DaseSettingActivity.class);
-                        }
+
                         break;
                     case R.id.iv_location_setting:
-                        if(isButtonLocked){
-                            generateKinXinYuLeRecord("娱");
-                        }else{
-                            jumpToActivity(LocationSettingActivity.class);
-                        }
+
                         break;
                     case R.id.iv_run_program:
-                        boolean isLockSetting= SharedPrefrenceUtil.getBoolean(MainActivity2.this,"lockSettings",false);
-                        boolean isRunning = SharedPrefrenceUtil.getBoolean(MainActivity2.this,"isRunning",false);
-                        int numberNow = SharedPrefrenceUtil.getInt(MainActivity2.this,"currentRundedNumber",0);
-                        if(numberNow>=90&&!isRunning){
-                            return;
-                        }
-
-                        if(!isLockSetting&&isButtonLocked){
-                            return;
-                        }
-                        boolean refreshedData=SharedPrefrenceUtil.getBoolean(MainActivity2.this,"lockStartRunning",false);
-                        if(refreshedData){
-                            return;
-                        }
-
-                        if(!isRunning){
-                            boolean networkUpadting =SharedPrefrenceUtil.getBoolean(MainActivity2.this,"networkUpadting",false);
-                            if(networkUpadting){
-                                netWorkUpdateDialog = showOneButtonDialog();
-                                return;
-                            }
-                        }
-
-                        if(isLockSetting){
-                            if(isRunning){
-                                SharedPrefrenceUtil.saveBoolean(MainActivity2.this,"isRunning",false);
-                                iv_run_program.setImageDrawable(getResources().getDrawable(resourceLockedRun));
-                                resetLocation();
-                            }else{
-
-                                SharedPrefrenceUtil.saveBoolean(MainActivity2.this,"isRunning",true);
-                                addRunedNumber();
-                                iv_run_program.setImageDrawable(getResources().getDrawable(resourceLockedRuning));
-                            }
-                        }else{
-                            if(isRunning){
-                                jumpToActivity(JiHuoChengXuActivity.class);
-                            }else{
-                                jumpToActivity(PasswordInputActivity.class);
-                            }
-                        }
 
                         break;
                     case R.id.iv_sin:
-                        jumpToActivity(SinAcivity.class);
                         break;
                     case R.id.v_qianshu_pojie:
                         jumpToActivity(QianshuJieMiActivity.class);
@@ -366,7 +317,7 @@ public class MainActivity2 extends AppCompatActivity {
         iv_dase.setOnClickListener(listener);
         iv_location_setting.setOnClickListener(listener);
         iv_run_program.setOnClickListener(listener);
-        iv_sin.setOnClickListener(listener);
+//        iv_sin.setOnClickListener(listener);
         v_qianshu_pojie.setOnClickListener(listener);
         v_skill.setOnClickListener(listener);
         v_jinduxuanchuan.setOnClickListener(listener);
@@ -380,173 +331,9 @@ public class MainActivity2 extends AppCompatActivity {
         tv_jiancexiaoguo_4.setOnClickListener(listener);
         tv_jiancexiaoguo_5.setOnClickListener(listener);
         tv_use_describe.setOnClickListener(listener);
-        v_hint_1.setOnClickListener(listener);
-        v_hint_2.setOnClickListener(listener);
+
         v_jiance_1.setOnClickListener(listener);
         v_jiance_2.setOnClickListener(listener);
-
-
-        iv_logo.setOnTouchListener(new View.OnTouchListener() {
-            private long touchDownTime=0;
-            @Override
-            public boolean onTouch(View v, MotionEvent event) {
-                switch (event.getAction()){
-                    case MotionEvent.ACTION_DOWN:
-                        touchDownTime = System.currentTimeMillis();
-                        break;
-                    case MotionEvent.ACTION_UP:
-                        long clickLong = System.currentTimeMillis()-touchDownTime;
-                        if(clickLong>10*1000){
-                            jumpToChangeTextActivity();
-                        }else if(clickLong<500){//控制解锁
-                            if(kaixinyuleRecord.toString().contains("心开娱")){
-                                logoClickedNumber = logoClickedNumber+1;
-                                if(logoClickedNumber==3){
-                                    kaixinyuleRecord.setLength(0);
-                                    logoClickedNumber = 0;
-                                    isButtonLocked = false;
-
-                                    //等待20分钟，20分钟后跳转到计算器页面，并关闭其他页面
-                                    handler.postDelayed(new Runnable() {
-                                        @Override
-                                        public void run() {
-                                            jumpToJisuanjiActivity();
-                                        }
-                                    }, 20 * 60 * 1000);
-
-
-                                    iv_plays.setImageDrawable(getResources().getDrawable(resourceUnlockedPlay));
-                                    iv_dase.setImageDrawable(getResources().getDrawable(resourceUnlockedDase));
-                                    iv_location_setting.setImageDrawable(getResources().getDrawable(resourceUnlockedLocation));
-                                    boolean isRunning = SharedPrefrenceUtil.getBoolean(MainActivity2.this,"isRunning",false);
-                                    if(isRunning){
-                                        iv_run_program.setImageDrawable(getResources().getDrawable(resourceLockedRuning));
-                                    }else{
-                                        iv_run_program.setImageDrawable(getResources().getDrawable(resourceUnlockedRun));
-                                    }
-                                }
-                            }
-                        }
-                        break;
-                }
-                return true;
-            }
-        });
-        View.OnTouchListener onTouchListener = new View.OnTouchListener() {
-            private int moveX;
-            private int moveY;
-            private int layoutX,layoutY;
-
-            @SuppressLint("NonConstantResourceId")
-            @Override
-            public boolean onTouch(View v, MotionEvent ev) {
-                boolean isRunning = SharedPrefrenceUtil.getBoolean(MainActivity2.this,"isRunning",false);
-                if(!isRunning){
-                    return false;
-                }
-                //被按下时记录按下的坐标
-                if(ev.getAction() == MotionEvent.ACTION_DOWN) {
-                    //获取触摸点相对于父布局的坐标
-                    moveX= (int)ev.getRawX();
-                    moveY = (int)ev.getRawY();
-                    Log.e("----------------->","ACTION_DOWN moveX="+moveX+";moveY="+moveY);
-                    FrameLayout.LayoutParams v_p = (FrameLayout.LayoutParams)v.getLayoutParams();
-                    layoutX = v_p.leftMargin-Layout.getScale(108-90)/2;
-                    layoutY = v_p.topMargin-Layout.getScale(125-104)/2;
-                    FrameLayout.LayoutParams p = (FrameLayout.LayoutParams)iv_drag.getLayoutParams();
-                    p.width = Layout.getScale(108);
-                    p.height = Layout.getScale(125);
-                    p.leftMargin  = layoutX;
-                    p.topMargin= layoutY;
-                    iv_drag.setLayoutParams(p);
-                    iv_drag.setVisibility(View.VISIBLE);
-                    v.setVisibility(View.INVISIBLE);
-                    String tag = (String)v.getTag();
-                    setLocationImage(iv_drag,tag);
-                }
-                //dragImageView处于被拖动时，更新dragImageView位置
-                else if((ev.getAction() == MotionEvent.ACTION_MOVE)) {
-                    //设置触摸点为dragImageView中心
-                    int offsetX = (int) (ev.getRawX()-moveX);
-                    int offsetY = (int) (ev.getRawY()-moveY);
-                    moveX = (int) ev.getRawX();
-                    moveY = (int) ev.getRawY();
-                    FrameLayout.LayoutParams p = (FrameLayout.LayoutParams)iv_drag.getLayoutParams();
-                    if(offsetX + iv_drag.getX()+iv_drag.getHeight()>Layout.getScale(720)){
-                        p.leftMargin = Layout.getScale(720)-iv_drag.getHeight();
-                    }else if(offsetX + iv_drag.getX()<0){
-                        p.leftMargin = 0;
-                    }else{
-                        p.leftMargin = (int) (offsetX + iv_drag.getX());
-                    }
-                    if(offsetY + iv_drag.getY()+iv_drag.getHeight()>Layout.getScale(470)){
-                        p.topMargin = Layout.getScale(470)-iv_drag.getHeight();
-                    }else if(offsetY + iv_drag.getY()<0){
-                        p.topMargin = 0;
-                    }else{
-                        p.topMargin = (int) (offsetY + iv_drag.getY());
-                    }
-                    iv_drag.setLayoutParams(p);
-                }
-                //释放dragImageView
-                else if((ev.getAction() == MotionEvent.ACTION_UP)||ev.getAction()==MotionEvent.ACTION_CANCEL) {
-                    //判断拖动到的位置
-                    FrameLayout.LayoutParams p_drag = (FrameLayout.LayoutParams)iv_drag.getLayoutParams();
-                    int drag_center_x = p_drag.leftMargin+Layout.getScale(108)/2;
-                    int drag_center_y = p_drag.topMargin+Layout.getScale(125)/2;
-
-                    ImageView iv=null;
-                    String str2 = null;
-                    //东
-                    FrameLayout.LayoutParams p_dong = (FrameLayout.LayoutParams)iv_dong.getLayoutParams();
-                    if(drag_center_x>p_dong.leftMargin&&drag_center_x<p_dong.leftMargin+p_dong.width&&
-                            drag_center_y>p_dong.topMargin&&drag_center_y<p_dong.topMargin+p_dong.height){
-                        if(v!=iv_dong){
-                            iv = iv_dong;
-                        }
-                    }
-                    FrameLayout.LayoutParams p_nan = (FrameLayout.LayoutParams)iv_nan.getLayoutParams();
-
-                    if(drag_center_x>p_nan.leftMargin&&drag_center_x<p_nan.leftMargin+p_nan.width&&
-                            drag_center_y>p_nan.topMargin&&drag_center_y<p_nan.topMargin+p_nan.height){
-                        if(v!=iv_nan){
-                            iv = iv_nan;
-                        }
-                    }
-                    FrameLayout.LayoutParams p_xi = (FrameLayout.LayoutParams)iv_xi.getLayoutParams();
-
-                    if(drag_center_x>p_xi.leftMargin&&drag_center_x<p_xi.leftMargin+p_xi.width&&
-                            drag_center_y>p_xi.topMargin&&drag_center_y<p_xi.topMargin+p_xi.height){
-                        if(v!=iv_xi){
-                            iv = iv_xi;
-                        }
-                    }
-                    FrameLayout.LayoutParams p_bei = (FrameLayout.LayoutParams)iv_bei.getLayoutParams();
-                    if(drag_center_x>p_bei.leftMargin&&drag_center_x<p_bei.leftMargin+p_bei.width&&
-                            drag_center_y>p_bei.topMargin&&drag_center_y<p_bei.topMargin+p_bei.height){
-                        if(v!=iv_bei){
-                            iv = iv_bei;
-                        }
-                    }
-                    if(iv!=null){
-                        String str1 = (String)v.getTag();
-                        str2 = (String)iv.getTag();
-                        v.setTag(str2);
-                        iv.setTag(str1);
-                        setLocationImage(iv,str1);
-                        setLocationImage((ImageView)v,str2);
-                    }
-                    iv_drag.setVisibility(View.INVISIBLE);
-                    SharedPrefrenceUtil.saveString(MainActivity2.this,"locationTags",(String)iv_dong.getTag()+iv_nan.getTag()+iv_xi.getTag()+iv_bei.getTag());
-                    v.setVisibility(View.VISIBLE);
-                }
-                return true;
-            }
-        };
-        iv_dong.setOnTouchListener(onTouchListener);
-        iv_nan.setOnTouchListener(onTouchListener);
-        iv_xi.setOnTouchListener(onTouchListener);
-        iv_bei.setOnTouchListener(onTouchListener);
 
         //设置方位
         String locationTags = SharedPrefrenceUtil.getString(MainActivity2.this,"locationTags","");
@@ -590,7 +377,7 @@ public class MainActivity2 extends AppCompatActivity {
         scaleViews.add(iv_dase);
         scaleViews.add(iv_location_setting);
         scaleViews.add(iv_run_program);
-        scaleViews.add(iv_sin);
+//        scaleViews.add(iv_sin);
 
         scaleViews.add(v_hint_1);
         scaleViews.add(v_hint_2);
@@ -649,6 +436,8 @@ public class MainActivity2 extends AppCompatActivity {
         scaleTextViews.add(tv_jiance_1);
         scaleTextViews.add(tv_jiance_2);
         scaleTextViews.add(tv_home_hint);
+        scaleTextViews.add(tv_home_hint_left);
+        scaleTextViews.add(tv_home_hint_right);
         frameLayoutUtil.scale(scaleViews, frameLayoutUtil.X_CENTER, frameLayoutUtil.Y_TOP);
         frameLayoutUtil.scale(scaleTextViews, frameLayoutUtil.X_CENTER, frameLayoutUtil.Y_TOP, frameLayoutUtil.TYPE_TEXT_VIEW);
 
@@ -715,7 +504,7 @@ public class MainActivity2 extends AppCompatActivity {
                 resourceLockedRuning = com.majiang.majianglibrary.R.mipmap.majiang_button_running_premium;
                 break;
         }
-        iv_sin.setImageResource(resourceSin);
+//        iv_sin.setImageResource(resourceSin);
 
 
 

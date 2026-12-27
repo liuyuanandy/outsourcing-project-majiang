@@ -34,4 +34,7 @@
     <string name="top_title_2">升级版防作弊手机 创新科技</string>
     <string name="top_title_3">高配防作弊手机 创新科技</string>
     <string name="main_activity_2_home_hint">本手机除了防作弊功能以外，无其他特殊功能，不能用于赌博。</string>
+    <string name="main_activity_2_home_hint_left">打牌都是朋友\n不要动歪脑筋\n免得伤朋友心</string>
+    <string name="main_activity_2_home_hint_right">赌博是违法行为\n作弊是犯罪行为\n公民要遵纪守法</string>
+
 </resources>
