@@ -118,7 +118,7 @@
                 android:layout_width="720px"
                 android:layout_height="50px"
                 android:text = "@string/main_activity_2_home_hint"
-                android:textSize="7sp"
+                android:textSize="25px"
                 android:gravity="center"
                 ></TextView>
 
