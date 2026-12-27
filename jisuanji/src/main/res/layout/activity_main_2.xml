@@ -202,47 +202,22 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
             <View
-                android:id = "@+id/v_ivs_back"
+                android:id = "@+id/v_hint_center"
                 android:layout_width="720px"
-                android:layout_height="180px"
-                >
-            </View>
-            <ImageView
-                android:id = "@+id/iv_plays"
-                android:layout_width="120px"
-                android:layout_height="150px"
-                android:scaleType="fitXY"
-                android:layout_marginLeft="120px"
-                android:layout_marginTop="20px"
-                android:src = "@drawable/selector_plays_normal"
-                ></ImageView>
-            <ImageView
-                android:id = "@+id/iv_dase"
-                android:layout_width="120px"
-                android:layout_height="150px"
-                android:scaleType="fitXY"
-                android:layout_marginLeft="245px"
-                android:layout_marginTop="20px"
-                android:src = "@drawable/selector_dase_normal"
-                ></ImageView>
-            <ImageView
-                android:id = "@+id/iv_location_setting"
-                android:layout_width="120px"
-                android:layout_height="150px"
-                android:scaleType="fitXY"
-                android:layout_marginLeft="370px"
-                android:layout_marginTop="20px"
-                android:src = "@drawable/selector_location_setting_normal"
-                ></ImageView>
-            <ImageView
-                android:id = "@+id/iv_run_program"
-                android:layout_width="120px"
-                android:layout_height="150px"
-                android:scaleType="fitXY"
-                android:layout_marginLeft="495px"
-                android:layout_marginTop="20px"
-                android:src = "@drawable/selector_run_program_normal"
-                ></ImageView>
+                android:layout_height="130px"/>
+            <TextView
+                android:id = "@+id/tv_home_hint_2"
+                android:layout_width="620px"
+                android:layout_height="100px"
+                android:layout_marginLeft="50px"
+                android:layout_marginTop="10px"
+                android:text = "@string/main_activity_2_home_hint_2"
+                android:textSize="65px"
+                android:gravity="center"
+                android:letterSpacing="0.1"
+                android:textStyle="bold"
+                android:background="@drawable/shape_29"
+                ></TextView>
         </FrameLayout>
         <ScrollView
             android:layout_width="match_parent"

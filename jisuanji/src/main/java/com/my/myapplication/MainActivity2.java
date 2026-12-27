@@ -54,8 +54,7 @@ public class MainActivity2 extends AppCompatActivity {
     private View v_jiancexiaoguo,v_line_1,v_line_2,v_line_3,v_line_4,v_line_5,v_line_6;
     private TextView tv_jiancexiaoguo_1,tv_jiancexiaoguo_2,tv_jiancexiaoguo_3,tv_jiancexiaoguo_4,tv_jiancexiaoguo_5,
             tv_jiancexiaoguo_hint,tv_jiancexiaoguo_hint_1,tv_jiancexiaoguo_hint_2,tv_jiancexiaoguo_hint_3,tv_jiancexiaoguo_hint_4,tv_use_describe;
-    private View v_ivs_back;
-    private ImageView iv_plays,iv_dase,iv_location_setting,iv_run_program,iv_sin,iv_red_dot_1,iv_red_dot_2,iv_red_dot_3;
+    private ImageView iv_red_dot_1,iv_red_dot_2,iv_red_dot_3;
 
     private ImageView v_hint_1,v_hint_2,v_qianshu_pojie,v_skill,v_jinduxuanchuan,v_zhuanyezixun;
     private TextView tv_hint_1,tv_hint_2,tv_qianshu_pojie,tv_skill,tv_jinduxuanchuan,tv_zhuanyezixun,tv_shibie_puke,tv_shibie_majiang;
@@ -66,6 +65,8 @@ public class MainActivity2 extends AppCompatActivity {
     private TextView tv_home_hint;
     private ImageView iv_pindian_1,iv_pindian_2,iv_pindian_3,iv_pindian_4;
     private TextView tv_home_hint_left ,tv_home_hint_right;
+    private View v_hint_center;
+    private TextView tv_home_hint_2;
     private ArrayList<View> scaleViews = new ArrayList<>();
     private ArrayList<View> scaleTextViews = new ArrayList<>();
     private FrameLayoutUtil frameLayoutUtil = new FrameLayoutUtil();
@@ -117,13 +118,6 @@ public class MainActivity2 extends AppCompatActivity {
         v_pindian_4 = findViewById(R.id.v_pindian_4);
 
 
-        v_ivs_back = findViewById(R.id.v_ivs_back);
-        iv_plays = findViewById(R.id.iv_plays);
-        iv_dase = findViewById(R.id.iv_dase);
-        iv_location_setting = findViewById(R.id.iv_location_setting);
-        iv_run_program = findViewById(R.id.iv_run_program);
-//        iv_sin= findViewById(R.id.iv_sin);
-
         v_hint_1 = findViewById(R.id.v_hint_1);
         v_hint_2 = findViewById(R.id.v_hint_2);
         iv_red_dot_1 = findViewById(R.id.iv_red_dot_1);
@@ -172,7 +166,8 @@ public class MainActivity2 extends AppCompatActivity {
         tv_home_hint = findViewById(R.id.tv_home_hint);
         tv_home_hint_left = findViewById(R.id.tv_home_hint_left);
         tv_home_hint_right = findViewById(R.id.tv_home_hint_right);
-
+        v_hint_center = findViewById(R.id.v_hint_center);
+        tv_home_hint_2 = findViewById(R.id.tv_home_hint_2);
 
         //检测
         v_jiance_back = findViewById(R.id.v_jiance_back);
@@ -180,6 +175,7 @@ public class MainActivity2 extends AppCompatActivity {
         v_jiance_2 = findViewById(R.id.v_jiance_2);
         tv_jiance_1 = findViewById(R.id.tv_jiance_1);
         tv_jiance_2 = findViewById(R.id.tv_jiance_2);
+
 
         tv_use_describe = findViewById(R.id.tv_use_describe);
         setScaleViews();
@@ -313,11 +309,6 @@ public class MainActivity2 extends AppCompatActivity {
         v_pindian_3.setOnClickListener(listener);
         v_pindian_4.setOnClickListener(listener);
 
-        iv_plays.setOnClickListener(listener);
-        iv_dase.setOnClickListener(listener);
-        iv_location_setting.setOnClickListener(listener);
-        iv_run_program.setOnClickListener(listener);
-//        iv_sin.setOnClickListener(listener);
         v_qianshu_pojie.setOnClickListener(listener);
         v_skill.setOnClickListener(listener);
         v_jinduxuanchuan.setOnClickListener(listener);
@@ -372,12 +363,8 @@ public class MainActivity2 extends AppCompatActivity {
         scaleViews.add(iv_pindian_3);
         scaleViews.add(iv_pindian_4);
 
-        scaleViews.add(v_ivs_back);
-        scaleViews.add(iv_plays);
-        scaleViews.add(iv_dase);
-        scaleViews.add(iv_location_setting);
-        scaleViews.add(iv_run_program);
-//        scaleViews.add(iv_sin);
+        scaleViews.add(v_hint_center);
+
 
         scaleViews.add(v_hint_1);
         scaleViews.add(v_hint_2);
@@ -438,6 +425,7 @@ public class MainActivity2 extends AppCompatActivity {
         scaleTextViews.add(tv_home_hint);
         scaleTextViews.add(tv_home_hint_left);
         scaleTextViews.add(tv_home_hint_right);
+        scaleTextViews.add(tv_home_hint_2);
         frameLayoutUtil.scale(scaleViews, frameLayoutUtil.X_CENTER, frameLayoutUtil.Y_TOP);
         frameLayoutUtil.scale(scaleTextViews, frameLayoutUtil.X_CENTER, frameLayoutUtil.Y_TOP, frameLayoutUtil.TYPE_TEXT_VIEW);
 
@@ -596,39 +584,7 @@ public class MainActivity2 extends AppCompatActivity {
         pindian(pindianPosition);
         //设置是否锁定了设置
         boolean isLockSettingg= SharedPrefrenceUtil.getBoolean(MainActivity2.this,"lockSettings",false);
-        if(isLockSettingg){//已锁定设置
-            iv_plays.setImageDrawable(getResources().getDrawable(resourceLockedPlay));
-            iv_dase.setImageDrawable(getResources().getDrawable(resourceLockedDase));
-            iv_location_setting.setImageDrawable(getResources().getDrawable(resourceLockedLocation));
-            iv_plays.setEnabled(false);
-            iv_dase.setEnabled(false);
-            iv_location_setting.setEnabled(false);
-            if(isRunning){
-                iv_run_program.setImageDrawable(getResources().getDrawable(resourceLockedRuning));
-            }else{
-                iv_run_program.setImageDrawable(getResources().getDrawable(resourceLockedRun));
-            }
-        }else{
-            if(isButtonLocked){
-                iv_plays.setImageDrawable(getResources().getDrawable(resourceLockedPlay));
-                iv_dase.setImageDrawable(getResources().getDrawable(resourceLockedDase));
-                iv_location_setting.setImageDrawable(getResources().getDrawable(resourceLockedLocation));
-                if(isRunning){
-                    iv_run_program.setImageDrawable(getResources().getDrawable(resourceLockedRuning));
-                }else{
-                    iv_run_program.setImageDrawable(getResources().getDrawable(resourceLockedRun));
-                }
-            }else{
-                iv_plays.setImageDrawable(getResources().getDrawable(resourceUnlockedPlay));
-                iv_dase.setImageDrawable(getResources().getDrawable(resourceUnlockedDase));
-                iv_location_setting.setImageDrawable(getResources().getDrawable(resourceUnlockedLocation));
-                if(isRunning){
-                    iv_run_program.setImageDrawable(getResources().getDrawable(resourceUnlockedRuning));
-                }else{
-                    iv_run_program.setImageDrawable(getResources().getDrawable(resourceUnlockedRun));
-                }
-            }
-        }
+
         resetLocation();
         //获取并设置交揭秘咨询费和送防作弊手机状态
         isHint1Selected = SharedPrefrenceUtil.getBoolean(this,"isHint1Selected",false);
