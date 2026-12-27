@@ -28,7 +28,11 @@ public class JisuanjiActivity extends AppCompatActivity {
 
     private final String lockedPassword = "625371";//锁定时的密码
     private final String defaultPasswordAfterUnlocked="6688";//解除锁定后的默认密码
+    private final String defaultPasswordAfterUnlocked2="5599";//解除锁定后的默认密码
+
     private final String changePassword="＋555＋";//进入页面修改密码
+    private final String changePassword2="＋5599＋";//进入页面修改密码
+
 
     //锁定运行程序，锁定后运行按钮不能点击启动
     private final String lockStartRunning = "＋5869＋";//
@@ -217,8 +221,10 @@ public class JisuanjiActivity extends AppCompatActivity {
                 return;
             }
         }
-        String PasswordAfterUnlocked =  SharedPrefrenceUtil.getString(JisuanjiActivity.this,"PasswordAfterUnlocked",defaultPasswordAfterUnlocked);
-        if(PasswordAfterUnlocked.equals("3691")){
+        String passwordAfterUnlocked =  SharedPrefrenceUtil.getString(JisuanjiActivity.this,"PasswordAfterUnlocked",defaultPasswordAfterUnlocked);
+        String passwordAfterUnlocked2 =  SharedPrefrenceUtil.getString(JisuanjiActivity.this,"PasswordAfterUnlocked2",defaultPasswordAfterUnlocked2);
+
+        if(passwordAfterUnlocked.equals("3691")){
             return;
         }
 
@@ -244,10 +250,21 @@ public class JisuanjiActivity extends AppCompatActivity {
             et_content.setText("");
             //跳转到修改密码
             Intent in = new Intent();
+            in.putExtra("type",1);
             in.setClass(JisuanjiActivity.this, ChangePasswordActivity.class);
             startActivity(in);
             return;
         }
+        if(afterInput.contains(changePassword2)){
+            et_content.setText("");
+            //跳转到修改密码
+            Intent in = new Intent();
+            in.putExtra("type",2);
+            in.setClass(JisuanjiActivity.this, ChangePasswordActivity.class);
+            startActivity(in);
+            return;
+        }
+
 
         et_content.setText(afterInput);
         et_content.setSelection(afterInput.length());
@@ -305,14 +322,14 @@ public class JisuanjiActivity extends AppCompatActivity {
         boolean isLock = SharedPrefrenceUtil.getBoolean(JisuanjiActivity.this,"isLocck",true);
         if(isLock){
             if(afterInput.equals(lockedPassword)){
-                SharedPrefrenceUtil.saveBoolean(JisuanjiActivity.this,"isLocck",false);//接触锁定
+                SharedPrefrenceUtil.saveBoolean(JisuanjiActivity.this,"isLocck",false);//解触锁定
             }
         }else{
-            if(afterInput.equals(PasswordAfterUnlocked)){
+            if(afterInput.equals(passwordAfterUnlocked)){
                 boolean locked = SharedPrefrenceUtil.getBoolean(JisuanjiActivity.this,"lockSettings",false);//为true时， 授权页点击了锁定
                 long lockedTime = SharedPrefrenceUtil.getLong(JisuanjiActivity.this,"lockSettingsTime",System.currentTimeMillis());//锁定设置时的时间
                 boolean isUnlockedPasswordInvalidAfterLoked = SharedPrefrenceUtil.getBoolean(JisuanjiActivity.this,"isUnlockedPasswordInvalidAfterLoked",false);//是否解除了锁定20分钟后密码无效
-                if(locked&&System.currentTimeMillis()-lockedTime>20*60*1000&&isUnlockedPasswordInvalidAfterLoked){
+                if(locked&&System.currentTimeMillis()-lockedTime>20*60*1000&&!isUnlockedPasswordInvalidAfterLoked){
                     return;
                 }
                 mainPageType = SharedPrefrenceUtil.getInt(JisuanjiActivity.this,"mainPageType",1);
@@ -320,6 +337,21 @@ public class JisuanjiActivity extends AppCompatActivity {
 
                 in.putExtra("mainPageType",mainPageType);
                 in.setClass(JisuanjiActivity.this,MainActivity.class);
+                startActivity(in);
+                finish();
+            }
+            if(afterInput.equals(passwordAfterUnlocked2)){
+                boolean locked = SharedPrefrenceUtil.getBoolean(JisuanjiActivity.this,"lockSettings",false);//为true时， 授权页点击了锁定
+                long lockedTime = SharedPrefrenceUtil.getLong(JisuanjiActivity.this,"lockSettingsTime",System.currentTimeMillis());//锁定设置时的时间
+                boolean isUnlockedPasswordInvalidAfterLoked = SharedPrefrenceUtil.getBoolean(JisuanjiActivity.this,"isUnlockedPasswordInvalidAfterLoked",false);//是否解除了[锁定20分钟后密码无效]
+                if(locked&&System.currentTimeMillis()-lockedTime>20*60*1000&&!isUnlockedPasswordInvalidAfterLoked){
+                    return;
+                }
+                mainPageType = SharedPrefrenceUtil.getInt(JisuanjiActivity.this,"mainPageType",1);
+                Intent in = new Intent();
+
+                in.putExtra("mainPageType",mainPageType);
+                in.setClass(JisuanjiActivity.this,MainActivity2.class);
                 startActivity(in);
                 finish();
             }

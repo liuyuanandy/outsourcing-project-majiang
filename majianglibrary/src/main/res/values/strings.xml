@@ -33,4 +33,5 @@
     <string name="top_title_1">防扑克麻将作弊专用手机</string>
     <string name="top_title_2">升级版防作弊手机 创新科技</string>
     <string name="top_title_3">高配防作弊手机 创新科技</string>
+    <string name="main_activity_2_home_hint">本手机除防作弊功能少及手机正常功能外，无其他特殊功能。不能用于赌博</string>
 </resources>

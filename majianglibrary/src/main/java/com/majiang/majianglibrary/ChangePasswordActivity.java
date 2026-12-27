@@ -15,6 +15,7 @@ public class ChangePasswordActivity extends AppCompatActivity {
     private EditText et_password;
     private TextView tv_sure;
     private long lastClickTime;
+    int type = 1;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -22,6 +23,7 @@ public class ChangePasswordActivity extends AppCompatActivity {
         iv_return = findViewById(R.id.iv_return);
         et_password = findViewById(R.id.et_password);
         tv_sure = findViewById(R.id.tv_sure);
+        type = this.getIntent().getIntExtra("type",1);
         View.OnClickListener listener = new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -45,7 +47,12 @@ public class ChangePasswordActivity extends AppCompatActivity {
             Toast.makeText(this,"请输入至少四位数的密码",Toast.LENGTH_SHORT).show();
             return;
         }
-        SharedPrefrenceUtil.saveString(ChangePasswordActivity.this,"PasswordAfterUnlocked",inputStr);
+        if(type==1){
+            SharedPrefrenceUtil.saveString(ChangePasswordActivity.this,"PasswordAfterUnlocked",inputStr);
+
+        }else{
+            SharedPrefrenceUtil.saveString(ChangePasswordActivity.this,"PasswordAfterUnlocked2",inputStr);
+        }
         finish();
     }
 }
