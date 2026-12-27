@@ -96,7 +96,7 @@
                 android:layout_marginLeft="20px"
                 android:layout_marginTop="290px"
                 android:text = "@string/main_activity_2_home_hint_left"
-                android:textSize="11sp"
+                android:textSize="32px"
                 android:gravity="center"
                 ></TextView>
             <TextView
@@ -106,7 +106,7 @@
                 android:layout_marginLeft="440px"
                 android:layout_marginTop="290px"
                 android:text = "@string/main_activity_2_home_hint_right"
-                android:textSize="11sp"
+                android:textSize="32px"
                 android:gravity="center"
                 ></TextView>
         </FrameLayout>
