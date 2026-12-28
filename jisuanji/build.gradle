@@ -7,16 +7,17 @@ android {
     compileSdk 33
 
     int qianMingType = 2//1 签名类型 1.计算机 ;2.计算机1
-
+//    String name = "计算机"
+//    String name2 = "计算机1"
+    String name = "电话本"
+    String name2 = "电话本"
     defaultConfig {
         if(qianMingType==1){
             applicationId "com.my.jisuanji"
-//            manifestPlaceholders = [appName: "计算机"]
-            manifestPlaceholders = [appName: "电话本"]
+            manifestPlaceholders = [appName: name]
         }else{
             applicationId "com.my.jisuanji2"
-//            manifestPlaceholders = [appName: "计算机1"]
-            manifestPlaceholders = [appName: "电话本"]
+            manifestPlaceholders = [appName: name2]
         }
         minSdk 23
         targetSdk 33
@@ -78,12 +79,12 @@ android {
                     def fileName
                     if(qianMingType==1){
 //                        fileName = "计算机_${defaultConfig.versionName}"
-                        fileName = "电话_${defaultConfig.versionName}"
+                        fileName = "${name}_${defaultConfig.versionName}"
 
                     }else{
                         //                        fileName = "计算机_${defaultConfig.versionName}"
 //
-                        fileName = "电话_${defaultConfig.versionName}"
+                        fileName = "${name2}_${defaultConfig.versionName}"
                     }
                     // 如果有渠道，显示渠道名""
                     if (variant.flavorName != "") {
