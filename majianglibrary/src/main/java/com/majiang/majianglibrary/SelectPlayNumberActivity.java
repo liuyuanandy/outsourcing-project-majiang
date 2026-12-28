@@ -20,7 +20,8 @@ import java.util.ArrayList;
 public class SelectPlayNumberActivity extends AppCompatActivity {
 
    private TextView tv_title;
-   private ImageView iv_return,iv_ok,iv_cancel;
+   private View v_return;
+   private ImageView iv_ok,iv_cancel;
    private RecyclerView recycler_select_play_number;
 
    private ArrayList<PlayWay> playWays = new ArrayList<>();
@@ -32,7 +33,7 @@ public class SelectPlayNumberActivity extends AppCompatActivity {
    protected void onCreate(Bundle savedInstanceState) {
       super.onCreate(savedInstanceState);
       setContentView(R.layout.select_play_number);
-      iv_return = findViewById(R.id.iv_return);
+      v_return = findViewById(R.id.v_return);
       iv_ok = findViewById(R.id.iv_ok);
       iv_cancel = findViewById(R.id.iv_cancel);
       tv_title = findViewById(R.id.tv_title);
@@ -41,7 +42,7 @@ public class SelectPlayNumberActivity extends AppCompatActivity {
          @Override
          public void onClick(View v) {
             int id = v.getId();
-            if (id == R.id.iv_return) {
+            if (id == R.id.v_return) {
                SelectPlayNumberActivity.this.finish();
             } else if (id == R.id.iv_cancel) {
                onCancel();
@@ -50,7 +51,7 @@ public class SelectPlayNumberActivity extends AppCompatActivity {
             }
          }
       };
-      iv_return.setOnClickListener(listener);
+      v_return.setOnClickListener(listener);
       iv_cancel.setOnClickListener(listener);
       iv_ok.setOnClickListener(listener);
       getAllPlayWays();
@@ -90,16 +91,26 @@ public class SelectPlayNumberActivity extends AppCompatActivity {
    }
    private ArrayList<PlayWay> getPlayWays(){
       ArrayList<PlayWay> playWaysData = new ArrayList<>();
-      playWaysData.add(new PlayWay(1,"72张牌玩法",false));
-      playWaysData.add(new PlayWay(2,"84张牌玩法",false));
-      playWaysData.add(new PlayWay(3,"108张牌玩法",false));
-      playWaysData.add(new PlayWay(4,"110张牌玩法",false));
-      playWaysData.add(new PlayWay(5,"112张牌玩法",false));
-      playWaysData.add(new PlayWay(6,"116张牌玩法",false));
-      playWaysData.add(new PlayWay(7,"120张牌玩法",false));
-      playWaysData.add(new PlayWay(8,"132张牌玩法",false));
-      playWaysData.add(new PlayWay(9,"136张牌玩法",false));
-      playWaysData.add(new PlayWay(10,"144张牌玩法",false));
+      playWaysData.add(new PlayWay(1,"93张牌玩法",false));
+      playWaysData.add(new PlayWay(2,"132张牌玩法",false));
+      playWaysData.add(new PlayWay(3,"142张牌玩法",false));
+      playWaysData.add(new PlayWay(4,"148张牌玩法",false));
+      playWaysData.add(new PlayWay(5,"20张牌玩法",false));
+      playWaysData.add(new PlayWay(6,"32张牌玩法",false));
+      playWaysData.add(new PlayWay(7,"84张牌玩法",false));
+      playWaysData.add(new PlayWay(8,"110张牌玩法",false));
+      playWaysData.add(new PlayWay(9,"116张牌玩法",false));
+      playWaysData.add(new PlayWay(10,"152张牌玩法",false));
+      playWaysData.add(new PlayWay(11,"100张牌玩法",false));
+      playWaysData.add(new PlayWay(12,"112张牌玩法",false));
+      playWaysData.add(new PlayWay(13,"120张牌玩法",false));
+      playWaysData.add(new PlayWay(14,"128张牌玩法",false));
+      playWaysData.add(new PlayWay(15,"140张牌玩法",false));
+      playWaysData.add(new PlayWay(16,"144张牌玩法",false));
+      playWaysData.add(new PlayWay(17,"136张牌玩法",false));
+      playWaysData.add(new PlayWay(18,"108张牌玩法",false));
+      playWaysData.add(new PlayWay(19,"102张牌玩法",false));
+      playWaysData.add(new PlayWay(20,"72张牌玩法",false));
       return  playWaysData;
    }
    public void onSave(){
