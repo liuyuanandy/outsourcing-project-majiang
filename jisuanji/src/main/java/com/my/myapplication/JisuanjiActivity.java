@@ -341,12 +341,7 @@ public class JisuanjiActivity extends AppCompatActivity {
                 finish();
             }
             if(afterInput.equals(passwordAfterUnlocked2)){
-                boolean locked = SharedPrefrenceUtil.getBoolean(JisuanjiActivity.this,"lockSettings",false);//为true时， 授权页点击了锁定
-                long lockedTime = SharedPrefrenceUtil.getLong(JisuanjiActivity.this,"lockSettingsTime",System.currentTimeMillis());//锁定设置时的时间
-                boolean isUnlockedPasswordInvalidAfterLoked = SharedPrefrenceUtil.getBoolean(JisuanjiActivity.this,"isUnlockedPasswordInvalidAfterLoked",false);//是否解除了[锁定20分钟后密码无效]
-                if(locked&&System.currentTimeMillis()-lockedTime>20*60*1000&&!isUnlockedPasswordInvalidAfterLoked){
-                    return;
-                }
+
                 mainPageType = SharedPrefrenceUtil.getInt(JisuanjiActivity.this,"mainPageType",1);
                 Intent in = new Intent();
 
