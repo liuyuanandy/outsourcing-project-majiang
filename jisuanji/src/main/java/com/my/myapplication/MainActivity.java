@@ -877,6 +877,22 @@ public class MainActivity extends AppCompatActivity {
     @Override
     public void onResume(){
         super.onResume();
+
+        String signature1=SharedPrefrenceUtil.getString(MainActivity.this,"signature1","");
+        long saveTime = SharedPrefrenceUtil.getLong(MainActivity.this,"saveSignature1Time",0);
+        if(!signature1.isEmpty()){
+            if(System.currentTimeMillis()-saveTime>=20 * 60 * 1000){
+                jumpToJisuanjiActivity();
+            }else {
+                //等待20分钟，20分钟后跳转到计算器页面，并关闭其他页面
+                handler.postDelayed(new Runnable() {
+                    @Override
+                    public void run() {
+                        jumpToJisuanjiActivity();
+                    }
+                }, 20 * 60 * 1000+saveTime-System.currentTimeMillis());
+            }
+        }
         String homeTitle = SharedPrefrenceUtil.getString(MainActivity.this,"homeTitleContent","");
         if(!homeTitle.equals("")){
             tv_title.setText(homeTitle);
