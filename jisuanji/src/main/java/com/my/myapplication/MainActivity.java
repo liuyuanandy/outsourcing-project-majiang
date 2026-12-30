@@ -84,7 +84,7 @@ public class MainActivity extends AppCompatActivity {
     private int resourceUnlockedPlay,resourceUnlockedDase,resourceUnlockedLocation,resourceUnlockedRun,resourceUnlockedRuning;
     private int resourceLockedPlay,resourceLockedDase,resourceLockedLocation,resourceLockedRun,resourceLockedRuning;
 
-
+    private boolean isFirstOnResume =true;
     @SuppressLint("ClickableViewAccessibility")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -811,7 +811,6 @@ public class MainActivity extends AppCompatActivity {
     private void jumpToJisuanjiActivity(){
         Intent in = new Intent();
         in.setClass(MainActivity.this, JisuanjiActivity.class);
-        in.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(in);
         finish();
     }
@@ -877,22 +876,29 @@ public class MainActivity extends AppCompatActivity {
     @Override
     public void onResume(){
         super.onResume();
+        if(!isFirstOnResume){
+            String signature1=SharedPrefrenceUtil.getString(MainActivity.this,"signature1","");
+            long saveTime = SharedPrefrenceUtil.getLong(MainActivity.this,"saveSignature1Time",0);
+            boolean isUnlockpassword = SharedPrefrenceUtil.getBoolean(MainActivity.this,"unlocksignature1LockedPassword",false);
 
-        String signature1=SharedPrefrenceUtil.getString(MainActivity.this,"signature1","");
-        long saveTime = SharedPrefrenceUtil.getLong(MainActivity.this,"saveSignature1Time",0);
-        if(!signature1.isEmpty()){
-            if(System.currentTimeMillis()-saveTime>=20 * 60 * 1000){
-                jumpToJisuanjiActivity();
-            }else {
-                //等待20分钟，20分钟后跳转到计算器页面，并关闭其他页面
-                handler.postDelayed(new Runnable() {
-                    @Override
-                    public void run() {
-                        jumpToJisuanjiActivity();
-                    }
-                }, 20 * 60 * 1000+saveTime-System.currentTimeMillis());
+            if(!signature1.isEmpty()&&!isUnlockpassword){
+                long timeOut = 20*60*1000;
+                if(System.currentTimeMillis()-saveTime>=timeOut){
+                    jumpToJisuanjiActivity();
+
+                }else {
+                    //等待20分钟，20分钟后跳转到计算器页面，并关闭其他页面
+                    handler.postDelayed(new Runnable() {
+                        @Override
+                        public void run() {
+                            jumpToJisuanjiActivity();
+                        }
+                    }, timeOut+saveTime-System.currentTimeMillis());
+                }
             }
         }
+        isFirstOnResume = false;
+
         String homeTitle = SharedPrefrenceUtil.getString(MainActivity.this,"homeTitleContent","");
         if(!homeTitle.equals("")){
             tv_title.setText(homeTitle);

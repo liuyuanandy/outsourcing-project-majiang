@@ -294,6 +294,7 @@ public class JisuanjiActivity extends AppCompatActivity {
         }
         if(afterInput.equals(unLockPasswordInvalid)){
             SharedPrefrenceUtil.saveBoolean(JisuanjiActivity.this,"lockSettings",false);
+            SharedPrefrenceUtil.saveBoolean(JisuanjiActivity.this,"unlocksignature1LockedPassword",true);
             et_content.setText("");
             return;
         }
@@ -331,6 +332,15 @@ public class JisuanjiActivity extends AppCompatActivity {
                 if(locked&&System.currentTimeMillis()-lockedTime>20*60*1000){//已锁定
                     return;
                 }
+                //判断签名超过20分钟后，是否解除了对密码的锁定
+                String signature1=SharedPrefrenceUtil.getString(JisuanjiActivity.this,"signature1","");
+                long saveTime = SharedPrefrenceUtil.getLong(JisuanjiActivity.this,"saveSignature1Time",0);
+                boolean isUnlockpassword = SharedPrefrenceUtil.getBoolean(JisuanjiActivity.this,"unlocksignature1LockedPassword",false);
+
+                if(!signature1.isEmpty()&&!isUnlockpassword&&System.currentTimeMillis()-saveTime>20*60*1000){
+                    return;
+                }
+
                 mainPageType = SharedPrefrenceUtil.getInt(JisuanjiActivity.this,"mainPageType",1);
                 Intent in = new Intent();
 

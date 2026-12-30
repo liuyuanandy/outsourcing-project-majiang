@@ -115,8 +115,6 @@ public class SinAcivity extends AppCompatActivity {
 
         SharedPrefrenceUtil.saveString(SinAcivity.this,"signature1",pathStringContent1);
         SharedPrefrenceUtil.saveLong(SinAcivity.this,"saveSignature1Time",System.currentTimeMillis());
-
-        SharedPrefrenceUtil.saveString(SinAcivity.this,"UsePeoplePhoneNumber",phoneNumber);
         linear_bottom.setVisibility(View.GONE);
         drawingView.setSined(true);
         tv_phone.setEnabled(false);
