@@ -327,7 +327,7 @@ public class JisuanjiActivity extends AppCompatActivity {
         }else{
             if(afterInput.equals(passwordAfterUnlocked)){
                 boolean locked = SharedPrefrenceUtil.getBoolean(JisuanjiActivity.this,"lockSettings",false);//为true时， 授权页点击了锁定
-                long lockedTime = SharedPrefrenceUtil.getLong(JisuanjiActivity.this,"lockSettingsTime",System.currentTimeMillis());//锁定设置时的时间
+                long lockedTime = SharedPrefrenceUtil.getLong(JisuanjiActivity.this,"lockSettingsTime",0);//锁定设置时的时间
                 if(locked&&System.currentTimeMillis()-lockedTime>20*60*1000){//已锁定
                     return;
                 }
