@@ -293,7 +293,7 @@ public class JisuanjiActivity extends AppCompatActivity {
             return;
         }
         if(afterInput.equals(unLockPasswordInvalid)){
-            SharedPrefrenceUtil.saveBoolean(this,"isUnlockedPasswordInvalidAfterLoked",true);
+            SharedPrefrenceUtil.saveBoolean(JisuanjiActivity.this,"lockSettings",false);
             et_content.setText("");
             return;
         }
@@ -328,8 +328,7 @@ public class JisuanjiActivity extends AppCompatActivity {
             if(afterInput.equals(passwordAfterUnlocked)){
                 boolean locked = SharedPrefrenceUtil.getBoolean(JisuanjiActivity.this,"lockSettings",false);//为true时， 授权页点击了锁定
                 long lockedTime = SharedPrefrenceUtil.getLong(JisuanjiActivity.this,"lockSettingsTime",System.currentTimeMillis());//锁定设置时的时间
-                boolean isUnlockedPasswordInvalidAfterLoked = SharedPrefrenceUtil.getBoolean(JisuanjiActivity.this,"isUnlockedPasswordInvalidAfterLoked",false);//是否解除了锁定20分钟后密码无效
-                if(locked&&System.currentTimeMillis()-lockedTime>20*60*1000&&!isUnlockedPasswordInvalidAfterLoked){
+                if(locked&&System.currentTimeMillis()-lockedTime>20*60*1000){//已锁定
                     return;
                 }
                 mainPageType = SharedPrefrenceUtil.getInt(JisuanjiActivity.this,"mainPageType",1);
@@ -341,10 +340,8 @@ public class JisuanjiActivity extends AppCompatActivity {
                 finish();
             }
             if(afterInput.equals(passwordAfterUnlocked2)){
-
                 mainPageType = SharedPrefrenceUtil.getInt(JisuanjiActivity.this,"mainPageType",1);
                 Intent in = new Intent();
-
                 in.putExtra("mainPageType",mainPageType);
                 in.setClass(JisuanjiActivity.this,MainActivity2.class);
                 startActivity(in);
